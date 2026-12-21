@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>A Christmas Gift for My Pabo 🎄</title>
+  <title>For My Peter • Merry Christmas 🎄</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at top, #1a2a4a 0%, #090d1a 65%, #04060d 100%);
+      background: #040711;
       color: #fff;
       min-height: 100vh;
       overflow-x: hidden;
@@ -18,39 +18,123 @@
       padding: 14px;
     }
 
-    #skyCanvas {
+    #bgCanvas {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 1;
     }
 
-    .container {
-      position: relative;
-      z-index: 2;
+    /* Twinkling Top Christmas Fairy Lights */
+    .lights-wire {
+      position: fixed;
+      top: 0;
+      left: 0;
       width: 100%;
-      max-width: 470px;
+      height: 36px;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      z-index: 3;
+      pointer-events: none;
+      border-top: 2px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .bulb {
+      width: 10px;
+      height: 16px;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      margin-top: 4px;
+      animation: twinkle 1.6s infinite alternate;
+    }
+    .bulb:nth-child(4n+1) { background: #fde047; box-shadow: 0 0 14px #facc15; animation-delay: 0s; }
+    .bulb:nth-child(4n+2) { background: #fb7185; box-shadow: 0 0 14px #f43f5e; animation-delay: 0.4s; }
+    .bulb:nth-child(4n+3) { background: #38bdf8; box-shadow: 0 0 14px #0ea5e9; animation-delay: 0.8s; }
+    .bulb:nth-child(4n+4) { background: #4ade80; box-shadow: 0 0 14px #22c55e; animation-delay: 1.2s; }
+
+    @keyframes twinkle {
+      0% { opacity: 0.45; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1.12); }
+    }
+
+    .stage-wrapper {
+      position: relative;
+      z-index: 4;
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    /* Side Avatars: Santa (Left) & Lilly Bird (Right) */
+    .side-avatar {
+      width: 68px;
+      flex-shrink: 0;
+      text-align: center;
+      animation: floatSlow 3.5s ease-in-out infinite;
+    }
+
+    .side-avatar.right { animation-delay: 1.5s; }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .avatar-circle {
+      width: 62px;
+      height: 62px;
+      margin: 0 auto 5px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(15, 23, 42, 0.82);
+      border: 2px solid rgba(255, 215, 0, 0.55);
+      box-shadow: 0 0 20px rgba(255, 215, 0, 0.25);
+    }
+
+    .avatar-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #fde68a;
+      text-shadow: 0 2px 6px #000;
+    }
+
+    @media (max-width: 520px) {
+      .stage-wrapper { flex-direction: column; }
+      .side-row-mobile {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        max-width: 440px;
+        margin-bottom: -8px;
+      }
     }
 
     .card {
-      background: rgba(15, 23, 42, 0.72);
+      width: 100%;
+      max-width: 440px;
+      background: rgba(10, 16, 32, 0.76);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 215, 0, 0.22);
+      border: 1px solid rgba(255, 215, 0, 0.25);
       border-radius: 24px;
-      padding: 22px 18px;
-      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.6);
+      padding: 20px 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
       animation: fadeUp 0.45s ease;
     }
 
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(16px); }
+      from { opacity: 0; transform: translateY(14px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
     .header-badge {
       text-align: center;
-      font-size: 12px;
+      font-size: 11.5px;
       letter-spacing: 1.5px;
       text-transform: uppercase;
       color: #ffd166;
@@ -58,25 +142,24 @@
       font-weight: 700;
     }
 
-    /* Chat Cards */
     .chat-box {
       display: flex;
       flex-direction: column;
-      gap: 11px;
-      max-height: 58vh;
+      gap: 10px;
+      max-height: 54vh;
       overflow-y: auto;
       padding-right: 4px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       scroll-behavior: smooth;
     }
 
     .bubble {
-      padding: 12px 15px;
+      padding: 11px 14px;
       border-radius: 18px;
-      font-size: 14px;
-      line-height: 1.52;
+      font-size: 13.8px;
+      line-height: 1.5;
       max-width: 88%;
-      animation: popIn 0.3s ease;
+      animation: popIn 0.28s ease;
     }
 
     @keyframes popIn {
@@ -86,9 +169,9 @@
 
     .santa {
       align-self: flex-start;
-      background: linear-gradient(135deg, #b91c1c, #7f1d1d);
+      background: linear-gradient(135deg, #991b1b, #7f1d1d);
       border-bottom-left-radius: 4px;
-      border: 1px solid rgba(255, 215, 0, 0.3);
+      border: 1px solid rgba(255, 215, 0, 0.28);
     }
 
     .lilly {
@@ -100,10 +183,9 @@
 
     .sender {
       display: block;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
-      opacity: 0.85;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
       text-transform: uppercase;
       letter-spacing: 0.6px;
       color: #fde68a;
@@ -123,26 +205,17 @@
     .btn-primary {
       background: linear-gradient(135deg, #f59e0b, #dc2626);
       color: #fff;
-      box-shadow: 0 8px 20px rgba(220, 38, 38, 0.38);
+      box-shadow: 0 8px 22px rgba(220, 38, 38, 0.42);
     }
 
     .btn-primary:hover { transform: translateY(-2px); }
 
-    /* Popups */
-    .popup-box {
-      text-align: center;
-      padding: 12px 4px;
-    }
-
-    .popup-emoji { font-size: 52px; margin-bottom: 10px; }
-    .popup-title { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+    .popup-box { text-align: center; padding: 12px 4px; }
+    .popup-emoji { font-size: 50px; margin-bottom: 10px; }
+    .popup-title { font-size: 19.5px; font-weight: 700; margin-bottom: 8px; }
     .popup-sub { font-size: 13.5px; color: #cbd5e1; margin-bottom: 20px; }
 
-    .btn-row {
-      display: flex;
-      gap: 14px;
-      justify-content: center;
-    }
+    .btn-row { display: flex; gap: 14px; justify-content: center; }
 
     .btn-yes {
       flex: 1;
@@ -159,23 +232,18 @@
       opacity: 0.45;
     }
 
-    /* Envelope */
-    .envelope-wrap {
-      text-align: center;
-      padding: 20px 10px;
-      cursor: pointer;
-    }
+    .envelope-wrap { text-align: center; padding: 20px 10px; cursor: pointer; }
 
     .envelope {
       width: 210px;
-      height: 138px;
+      height: 136px;
       margin: 0 auto 16px;
       background: linear-gradient(135deg, #dc2626, #991b1b);
       border-radius: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 15px 35px rgba(220, 38, 38, 0.45);
+      box-shadow: 0 15px 35px rgba(220, 38, 38, 0.48);
       border: 2px solid #ffd166;
       transition: transform 0.3s ease;
     }
@@ -183,7 +251,6 @@
     .envelope:hover { transform: scale(1.05); }
     .envelope span { font-size: 46px; }
 
-    /* Letter */
     .letter-paper {
       background: #fffbeb;
       color: #1e293b;
@@ -203,212 +270,334 @@
 
     .letter-paper p { margin-bottom: 11px; }
 
-    /* Finale Screen */
-    #finaleStage { text-align: center; padding: 16px 12px; }
-
-    #nameCanvas {
-      width: 100%;
-      height: 165px;
-      border-radius: 16px;
-      background: radial-gradient(circle at center, #190a1f 0%, #070510 100%);
-      display: block;
-      margin-bottom: 10px;
-      border: 1px solid rgba(255, 182, 193, 0.25);
+    /* Finale Screen: Particle Text Name + Particle Bouquet */
+    #finaleStage {
+      max-width: 470px;
+      padding: 14px 12px;
+      text-align: center;
+      background: rgba(5, 6, 14, 0.88);
     }
 
-    #gardenCanvas {
+    #particleCanvas {
       width: 100%;
-      height: 235px;
-      border-radius: 16px;
-      background: linear-gradient(to bottom, #0b132b 0%, #1c2541 72%, #143624 100%);
+      height: 455px;
+      border-radius: 18px;
+      background: #03040a;
       display: block;
-      margin-bottom: 10px;
-      border: 1px solid rgba(255, 215, 0, 0.22);
+      border: 1px solid rgba(255, 182, 193, 0.22);
     }
 
     .lang-ticker {
-      font-size: 13px;
+      margin-top: 9px;
+      font-size: 12.5px;
       color: #ffd166;
       font-weight: 700;
-      min-height: 20px;
-      text-shadow: 0 0 10px rgba(255, 209, 102, 0.5);
+      min-height: 18px;
+      text-shadow: 0 0 10px rgba(255, 209, 102, 0.55);
     }
 
     .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <canvas id="skyCanvas"></canvas>
+  <!-- Twinkling Christmas Lights -->
+  <div class="lights-wire" id="lightsWire"></div>
 
-  <div class="container">
-    <!-- STAGE 1: SANTA & LILLY CONVERSATION CARDS -->
-    <div id="stage1" class="card">
-      <div class="header-badge">🎄 Christmas Eve Delivery • Santa & Lilly</div>
-      <div id="chatBox" class="chat-box"></div>
-      <button id="nextChatBtn" class="btn btn-primary">Tap to Continue 💬</button>
+  <!-- Full-screen Moonlight, Snowfall, Forest & Balcony Birds Canvas -->
+  <canvas id="bgCanvas"></canvas>
+
+  <div class="stage-wrapper">
+    <!-- Left Side: Santa Face -->
+    <div class="side-avatar left" id="santaAvatar">
+      <div class="avatar-circle">
+        <svg width="44" height="44" viewBox="0 0 64 64">
+          <circle cx="32" cy="36" r="18" fill="#fed7aa"/>
+          <path d="M14 26 Q32 4 50 26 Z" fill="#dc2626"/>
+          <rect x="12" y="23" width="40" height="7" rx="3.5" fill="#ffffff"/>
+          <circle cx="51" cy="14" r="5" fill="#ffffff"/>
+          <path d="M15 37 Q32 58 49 37 Q44 54 32 55 Q20 54 15 37 Z" fill="#ffffff"/>
+          <circle cx="26" cy="33" r="2.2" fill="#1e293b"/>
+          <circle cx="38" cy="33" r="2.2" fill="#1e293b"/>
+          <circle cx="32" cy="37" r="3" fill="#f87171"/>
+        </svg>
+      </div>
+      <div class="avatar-label">Santa 🎅</div>
     </div>
 
-    <!-- STAGE 2: POP-UP 1 -->
-    <div id="stage2" class="card hidden">
-      <div class="popup-box">
-        <div class="popup-emoji">🎁</div>
-        <div class="popup-title">Pabo, do you wish to take the present?</div>
-        <div class="popup-sub">(The "No" button is disabled by Santa 😁)</div>
-        <div class="btn-row">
-          <button id="yes1Btn" class="btn btn-yes">YES ❤️</button>
-          <button class="btn btn-no" disabled>NO 🚫</button>
+    <!-- Center Card -->
+    <div style="width:100%; max-width:440px;">
+      <!-- STAGE 1: CHAT CARDS -->
+      <div id="stage1" class="card">
+        <div class="header-badge">🎄 Christmas Night • Santa & Lilly</div>
+        <div id="chatBox" class="chat-box"></div>
+        <button id="nextChatBtn" class="btn btn-primary">Tap to Continue 💬</button>
+      </div>
+
+      <!-- STAGE 2: POP-UP 1 -->
+      <div id="stage2" class="card hidden">
+        <div class="popup-box">
+          <div class="popup-emoji">🎁</div>
+          <div class="popup-title">Pabo, do you wish to take the present?</div>
+          <div class="popup-sub">(The "No" button is disabled by Santa 😁)</div>
+          <div class="btn-row">
+            <button id="yes1Btn" class="btn btn-yes">YES ❤️</button>
+            <button class="btn btn-no" disabled>NO 🚫</button>
+          </div>
         </div>
       </div>
-    </div>
 
-    <!-- STAGE 3: REWARD MESSAGE -->
-    <div id="stage3" class="card hidden">
-      <div class="popup-box">
-        <div class="popup-emoji">✨🎁✨</div>
-        <div class="popup-title">Hey! You got a lifetime present 🎁✨</div>
-        <div class="popup-sub">Hold it tightly so no one can rob your present.</div>
-        <button id="toPopup2Btn" class="btn btn-primary">Next ✨</button>
-      </div>
-    </div>
-
-    <!-- STAGE 4: POP-UP 2 -->
-    <div id="stage4" class="card hidden">
-      <div class="popup-box">
-        <div class="popup-emoji">🥰</div>
-        <div class="popup-title">Do you love your present?</div>
-        <div class="popup-sub">(Again, "No" is disabled 😁)</div>
-        <div class="btn-row">
-          <button id="yes2Btn" class="btn btn-yes">YES 💕</button>
-          <button class="btn btn-no" disabled>NO 🚫</button>
+      <!-- STAGE 3: REWARD MESSAGE -->
+      <div id="stage3" class="card hidden">
+        <div class="popup-box">
+          <div class="popup-emoji">✨🎁✨</div>
+          <div class="popup-title">Hey! You got a lifetime present 🎁✨</div>
+          <div class="popup-sub">Hold it tightly so no one can rob your present.</div>
+          <button id="toPopup2Btn" class="btn btn-primary">Next ✨</button>
         </div>
       </div>
-    </div>
 
-    <!-- STAGE 5A: ENVELOPE -->
-    <div id="stage5a" class="card hidden">
-      <div class="envelope-wrap" id="openEnvelopeBtn">
-        <div class="header-badge">North Pole Special Delivery</div>
-        <div class="envelope"><span>✉️</span></div>
-        <div class="popup-title">Please open your Letter ✉️</div>
-        <div class="popup-sub">Tap the envelope to read</div>
+      <!-- STAGE 4: POP-UP 2 -->
+      <div id="stage4" class="card hidden">
+        <div class="popup-box">
+          <div class="popup-emoji">🥰</div>
+          <div class="popup-title">Do you love your present?</div>
+          <div class="popup-sub">(Again, "No" is disabled by Santa bcoz Lilly requested him😁)</div>
+          <div class="btn-row">
+            <button id="yes2Btn" class="btn btn-yes">YES 💕</button>
+            <button class="btn btn-no" disabled>NO 🚫</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 5A: ENVELOPE -->
+      <div id="stage5a" class="card hidden">
+        <div class="envelope-wrap" id="openEnvelopeBtn">
+          <div class="header-badge">Special Delivery 🕊️</div>
+          <div class="envelope"><span>✉️</span></div>
+          <div class="popup-title">Lilly sent you a letter, please open it ✉️</div>
+          <div class="popup-sub">Tap the envelope to read</div>
+        </div>
+      </div>
+
+      <!-- STAGE 5B: LETTER -->
+      <div id="stage5b" class="card hidden">
+        <div class="letter-paper">
+          <h3>For My Peter ❤️</h3>
+          <p>I know Peter loves Lilly, so she is yearning for him to hold her hand again.</p>
+          <p>That's why Santa sent Lilly as a gift to Peter. <strong>1,900 kms</strong>, 2 different religions, cultures, and languages, not even knowing each other's existence—yet one single message made them one. It's not pure coincidence or luck; it's destiny—the red string made us one.</p>
+          <p>No matter what, Lilly is not leaving Peter, and does not want a single day of silence again because...</p>
+          <p style="text-align:center; font-weight:700; color:#b91c1c;">I love you my pabo jii, and you're mine and only be mine ♥️</p>
+          <p style="text-align:center;">Here is your gift from your Lilly ✨💕</p>
+        </div>
+        <button id="openGiftBtn" class="btn btn-primary" style="margin-top:14px;">Open Your Virtual Gift 🌻🐝🌹❄️</button>
+      </div>
+
+      <!-- STAGE 6: 3D PARTICLE-TEXT "KARAN JII" + PARTICLE FLOWER BOUQUET & HONEY BEE -->
+      <div id="finaleStage" class="card hidden">
+        <div class="header-badge">✨ 520 Languages of Love • Karan Jii ✨</div>
+        <canvas id="particleCanvas"></canvas>
+        <div id="langTicker" class="lang-ticker">I Love You ❤️</div>
       </div>
     </div>
 
-    <!-- STAGE 5B: LETTER -->
-    <div id="stage5b" class="card hidden">
-      <div class="letter-paper">
-        <h3>For My Peter ❤️</h3>
-        <p>I know Peter loves Lilly, so she is yearning for him to hold her hand again.</p>
-        <p>That's why Santa sent Lilly as a gift to Peter. <strong>1,900 kms</strong>, 2 different religions, cultures, and languages, not even knowing each other's existence—yet one single message made them one. It's not pure coincidence or luck; it's destiny—the red string made us one.</p>
-        <p>No matter what, Lilly is not leaving Peter, and does not want a single day of silence again because...</p>
-        <p style="text-align:center; font-weight:700; color:#b91c1c;">I love you my pabo jii, and you're mine and only be mine ♥️</p>
-        <p style="text-align:center;">Here is your gift from your Lilly ✨💕</p>
+    <!-- Right Side: Lilly (Cute Balcony Lovebird) -->
+    <div class="side-avatar right" id="lillyAvatar">
+      <div class="avatar-circle">
+        <svg width="44" height="44" viewBox="0 0 64 64">
+          <!-- Cute pastel lovebird -->
+          <ellipse cx="32" cy="36" rx="15" ry="17" fill="#38bdf8"/>
+          <ellipse cx="32" cy="40" rx="10" ry="11" fill="#f0f9ff"/>
+          <circle cx="32" cy="23" r="11" fill="#38bdf8"/>
+          <circle cx="28" cy="21" r="2.2" fill="#0f172a"/>
+          <circle cx="36" cy="21" r="2.2" fill="#0f172a"/>
+          <polygon points="30,24 34,24 32,29" fill="#f59e0b"/>
+          <!-- Tiny Santa Hat on Lilly Bird -->
+          <path d="M23 15 Q32 4 41 15 Z" fill="#dc2626"/>
+          <rect x="22" y="13" width="20" height="4" rx="2" fill="#ffffff"/>
+          <circle cx="41" cy="8" r="3" fill="#ffffff"/>
+        </svg>
       </div>
-      <button id="openGiftBtn" class="btn btn-primary" style="margin-top:14px;">Open Your Virtual Gift 🌻🌹❄️</button>
-    </div>
-
-    <!-- STAGE 6: 520 LANGUAGES FORMING KARAN JII + SUNFLOWERS, BEE, LILIES & ROSES -->
-    <div id="finaleStage" class="card hidden">
-      <div class="header-badge">🎄 Merry Christmas, Karan Jii 🎄</div>
-      <canvas id="nameCanvas"></canvas>
-      <div id="langTicker" class="lang-ticker">I Love You ❤️</div>
-      <canvas id="gardenCanvas" style="margin-top:10px;"></canvas>
+      <div class="avatar-label">Lilly 🕊️</div>
     </div>
   </div>
 
   <script>
-    /* 1. CHRISTMAS SKY: SNOWFALL + MOON + SANTA SLEIGH + 2 BIRDS */
-    const skyCanvas = document.getElementById('skyCanvas');
-    const sCtx = skyCanvas.getContext('2d');
+    /* 0. BUILD TOP CHRISTMAS LIGHTS */
+    const wire = document.getElementById('lightsWire');
+    for (let i = 0; i < 22; i++) {
+      const b = document.createElement('div');
+      b.className = 'bulb';
+      wire.appendChild(b);
+    }
+
+    /* 1. REALISTIC MOONLIGHT, PINE FOREST, BALCONY BIRDS & HEAVY SNOWFALL */
+    const bgCanvas = document.getElementById('bgCanvas');
+    const bCtx = bgCanvas.getContext('2d');
     let flakes = [];
-    let santaX = -120;
-    let birdTime = 0;
+    let trees = [];
 
-    function resizeSky() {
-      skyCanvas.width = window.innerWidth;
-      skyCanvas.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resizeSky);
-    resizeSky();
+    function initScene() {
+      bgCanvas.width = window.innerWidth;
+      bgCanvas.height = window.innerHeight;
+      const w = bgCanvas.width;
+      const h = bgCanvas.height;
 
-    for (let i = 0; i < 95; i++) {
-      flakes.push({
-        x: Math.random() * skyCanvas.width,
-        y: Math.random() * skyCanvas.height,
-        r: Math.random() * 2.8 + 1,
-        d: Math.random() * 1.1 + 0.4
-      });
-    }
-
-    function drawBird(x, y, flap) {
-      sCtx.strokeStyle = 'rgba(255, 248, 220, 0.85)';
-      sCtx.lineWidth = 2;
-      sCtx.beginPath();
-      sCtx.moveTo(x - 10, y + flap);
-      sCtx.quadraticCurveTo(x - 4, y - 6, x, y);
-      sCtx.quadraticCurveTo(x + 4, y - 6, x + 10, y + flap);
-      sCtx.stroke();
-    }
-
-    function animateSky() {
-      const w = skyCanvas.width;
-      const h = skyCanvas.height;
-      sCtx.clearRect(0, 0, w, h);
-
-      // Glowing Christmas Moon
-      sCtx.save();
-      sCtx.fillStyle = 'rgba(254, 249, 195, 0.9)';
-      sCtx.shadowColor = '#fde047';
-      sCtx.shadowBlur = 25;
-      sCtx.beginPath();
-      sCtx.arc(w - 65, 65, 26, 0, Math.PI * 2);
-      sCtx.fill();
-      sCtx.restore();
-
-      // Santa Sleigh gliding across top
-      santaX += 0.75;
-      if (santaX > w + 120) santaX = -120;
-      const santaY = 58 + Math.sin(santaX * 0.02) * 8;
-      sCtx.font = '26px serif';
-      sCtx.fillText('🦌🦌🛷🎅', santaX, santaY);
-
-      // 2 Birds flying together in the background
-      birdTime += 0.05;
-      const bX = (w * 0.25 + birdTime * 18) % (w + 80) - 40;
-      const bY = 105 + Math.sin(birdTime) * 6;
-      const flap = Math.sin(birdTime * 3.5) * 5;
-      drawBird(bX, bY, flap);
-      drawBird(bX - 22, bY + 10, -flap);
-
-      // Snowflakes
-      sCtx.fillStyle = 'rgba(255, 255, 255, 0.85)';
-      sCtx.beginPath();
-      for (const f of flakes) {
-        sCtx.moveTo(f.x, f.y);
-        sCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        f.y += f.d;
-        f.x += Math.sin(f.y * 0.012) * 0.4;
-        if (f.y > h) { f.y = -5; f.x = Math.random() * w; }
+      flakes = [];
+      for (let i = 0; i < 180; i++) {
+        flakes.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 3.2 + 0.8,
+          vy: Math.random() * 1.3 + 0.45,
+          vx: (Math.random() - 0.5) * 0.6,
+          alpha: Math.random() * 0.65 + 0.3
+        });
       }
-      sCtx.fill();
-      requestAnimationFrame(animateSky);
-    }
-    animateSky();
 
-    /* 2. FULL SANTA & LILLY CONVERSATION CARDS (ALL THOUGHTS INCLUDED) */
+      trees = [];
+      const count = Math.ceil(w / 48) + 2;
+      for (let i = 0; i < count; i++) {
+        trees.push({
+          x: i * 48 - 10,
+          height: 85 + (i % 3) * 35 + Math.sin(i * 1.7) * 20,
+          width: 44 + (i % 2) * 14
+        });
+      }
+    }
+    window.addEventListener('resize', initScene);
+    initScene();
+
+    function drawPineTree(x, baseY, width, height) {
+      bCtx.fillStyle = '#071318';
+      for (let tier = 0; tier < 3; tier++) {
+        const tierTop = baseY - height + tier * (height * 0.24);
+        const tierBot = baseY - height * (0.45 - tier * 0.22);
+        const tierW = width * (0.55 + tier * 0.24);
+        bCtx.beginPath();
+        bCtx.moveTo(x, tierTop);
+        bCtx.lineTo(x - tierW / 2, tierBot);
+        bCtx.lineTo(x + tierW / 2, tierBot);
+        bCtx.closePath();
+        bCtx.fill();
+
+        // Subtle snow cap on pine tips
+        bCtx.strokeStyle = 'rgba(226, 232, 240, 0.38)';
+        bCtx.lineWidth = 2;
+        bCtx.beginPath();
+        bCtx.moveTo(x - tierW * 0.22, tierTop + (tierBot - tierTop) * 0.32);
+        bCtx.lineTo(x, tierTop);
+        bCtx.lineTo(x + tierW * 0.22, tierTop + (tierBot - tierTop) * 0.32);
+        bCtx.stroke();
+      }
+    }
+
+    function drawBalconyBirds(w, h) {
+      // Two cute silhouette birds (Peter & Lilly) perched together on a snowy branch at bottom-right
+      const bx = w - 85;
+      const by = h - 36;
+      bCtx.strokeStyle = '#cbd5e1';
+      bCtx.lineWidth = 3;
+      bCtx.beginPath();
+      bCtx.moveTo(bx - 45, by + 8);
+      bCtx.quadraticCurveTo(bx, by + 2, bx + 55, by + 6);
+      bCtx.stroke();
+
+      // Bird 1 (Peter)
+      bCtx.fillStyle = '#e2e8f0';
+      bCtx.beginPath();
+      bCtx.ellipse(bx - 10, by - 4, 8, 10, -0.15, 0, Math.PI * 2);
+      bCtx.arc(bx - 7, by - 14, 5.5, 0, Math.PI * 2);
+      bCtx.fill();
+
+      // Bird 2 (Lilly leaning slightly toward Peter)
+      bCtx.fillStyle = '#bae6fd';
+      bCtx.beginPath();
+      bCtx.ellipse(bx + 9, by - 3, 7.5, 9.5, 0.18, 0, Math.PI * 2);
+      bCtx.arc(bx + 6, by - 13, 5, 0, Math.PI * 2);
+      bCtx.fill();
+
+      // Tiny glowing heart between Peter & Lilly
+      bCtx.fillStyle = '#fb7185';
+      bCtx.font = '12px serif';
+      bCtx.fillText('♥', bx - 4, by - 23);
+    }
+
+    function animateBg() {
+      const w = bgCanvas.width;
+      const h = bgCanvas.height;
+
+      // Deep realistic midnight sky gradient
+      const skyGrad = bCtx.createRadialGradient(w * 0.78, h * 0.16, 15, w * 0.5, h * 0.4, h);
+      skyGrad.addColorStop(0, '#1e3a5f');
+      skyGrad.addColorStop(0.45, '#0b1528');
+      skyGrad.addColorStop(1, '#03060f');
+      bCtx.fillStyle = skyGrad;
+      bCtx.fillRect(0, 0, w, h);
+
+      // Realistic Glowing Full Moon with soft halo
+      const moonX = w * 0.80;
+      const moonY = h * 0.16;
+      const halo = bCtx.createRadialGradient(moonX, moonY, 20, moonX, moonY, 130);
+      halo.addColorStop(0, 'rgba(254, 249, 195, 0.55)');
+      halo.addColorStop(0.45, 'rgba(186, 230, 253, 0.14)');
+      halo.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      bCtx.fillStyle = halo;
+      bCtx.beginPath();
+      bCtx.arc(moonX, moonY, 130, 0, Math.PI * 2);
+      bCtx.fill();
+
+      bCtx.fillStyle = '#fefce8';
+      bCtx.beginPath();
+      bCtx.arc(moonX, moonY, 32, 0, Math.PI * 2);
+      bCtx.fill();
+
+      // Subtle moon craters
+      bCtx.fillStyle = 'rgba(203, 213, 225, 0.35)';
+      bCtx.beginPath();
+      bCtx.arc(moonX - 10, moonY - 6, 6, 0, Math.PI * 2);
+      bCtx.arc(moonX + 9, moonY + 8, 8, 0, Math.PI * 2);
+      bCtx.arc(moonX + 4, moonY - 12, 4, 0, Math.PI * 2);
+      bCtx.fill();
+
+      // Christmas Pine Tree Forest Silhouette along the bottom
+      trees.forEach(t => drawPineTree(t.x, h, t.width, t.height));
+
+      // Snowy Ground & Balcony Birds (Peter & Lilly)
+      bCtx.fillStyle = 'rgba(226, 232, 240, 0.16)';
+      bCtx.fillRect(0, h - 18, w, 18);
+      drawBalconyBirds(w, h);
+
+      // Dense Multi-layered Snowfall
+      for (const f of flakes) {
+        bCtx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
+        bCtx.beginPath();
+        bCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        bCtx.fill();
+        f.y += f.vy;
+        f.x += f.vx + Math.sin(f.y * 0.015) * 0.35;
+        if (f.y > h) { f.y = -6; f.x = Math.random() * w; }
+        if (f.x > w) f.x = 0;
+        if (f.x < 0) f.x = w;
+      }
+
+      requestAnimationFrame(animateBg);
+    }
+    animateBg();
+
+    /* 2. SANTA & LILLY CONVERSATION CARDS (WITH YOUR EXACT UPDATED NOTE) */
     const messages = [
       { who: 'santa', name: 'Santa 🎅', text: 'Get ready! You are being delivered as a Christmas gift to someone.' },
-      { who: 'lilly', name: 'Lilly 💕', text: 'I am a human—how can I be a gift?' },
+      { who: 'lilly', name: 'Lilly 🕊️', text: 'I am a human—how can I be a gift?' },
       { who: 'santa', name: 'Santa 🎅', text: 'Yes you are! That is why I am sending you to someone precious who knows how to treasure you.' },
-      { who: 'lilly', name: 'Lilly 💕', text: 'But he is an idiot and a pabo… he does not understand my feelings. He thinks I am always angry, upset, or irritating him, when really I am worried about him, think about him 24/7, keep him in every prayer and wish, and he is my answer to all my blessings.' },
-      { who: 'santa', name: 'Santa 🎅', text: 'Haha, that is why your pabo calls you a kiddo! If he did not care, would he have pursued you? Would he have come back after all this? Would he choose you again and again?' },
-      { who: 'lilly', name: 'Lilly 💕', text: 'But Santa, he once said he does not love me or want me in his life again…' },
-      { who: 'santa', name: 'Santa 🎅', text: 'So you believe the words he said only once out of exhaustion or frustration, and forget when he said he loves you a thousand times in those 28 days?' },
-      { who: 'lilly', name: 'Lilly 💕', text: 'Yes, what you said is true… but if he loves me, why was he silent for 2+ months without talking to me while I was bawling my eyes out missing him? And why did he break his promise not to smoke? It made me feel so sad and hurt.' },
-      { who: 'santa', name: 'Santa 🎅 (inner voice: ush, this girl will not change 😄)', text: 'Go and ask him gently, dear—he has all your answers.' },
-      { who: 'lilly', name: 'Lilly 💕', text: 'Santa, when he says he has no answers, I feel confused—he pulls me so close I can feel his heartbeat, and then suddenly pushes away. I am human too, so sudden changes hurt. At the end of the day, I just want to feel that someone chooses me even at my worst and never leaves my hand just because situations get tough.' },
-      { who: 'santa', name: 'Santa 🎅', text: 'I cannot speak for his heart—only he can show you over time. My only job today is to give you as a Christmas present to that pabo! So you are officially his present 🎁.' },
-      { who: 'lilly', name: 'Lilly 💕', text: 'Will he accept it then?' }
+      { who: 'lilly', name: 'Lilly 🕊️', text: 'But he is an idiot and a pabo… he does not understand my feelings. He thinks I am always angry, upset, or irritating him, when really I am worried about him, think about him 24/7, keep him in every prayer and wish, and he is my answer to all my blessings.' },
+      { who: 'santa', name: 'Santa 🎅', text: 'Haha, that is why your pabo calls you a kiddo! If he did not care, would he have pursued you? Would he come back after all this? Would he choose you again and again?' },
+      { who: 'lilly', name: 'Lilly 🕊️', text: 'But Santa, he once said he does not love me or want me in his life again…' },
+      { who: 'santa', name: 'Santa 🎅', text: 'So you believe the word which he said only once in exhaustion or frustration, and not when he said he loves you a thousand times in those 28 days?' },
+      { who: 'lilly', name: 'Lilly 🕊️', text: 'Yes, what you said was correct… but if he loves me, then why was he silent for 2+ months without talking with me when here I am bawling my eyes out as I miss him? Why did he smoke when he said he will not do it again? I felt sad and betrayed by him.' },
+      { who: 'santa', name: 'Santa 🎅 (inner voice: ush.. this girl will not change 😄)', text: 'Go and ask him dear—he has your every answer.' },
+      { who: 'lilly', name: 'Lilly 🕊️', text: 'But Santa, he says he has no answers, and I always feel confused with his words & actions — he pulls me so close that I can feel his heartbeat, and then suddenly pushes away. I am human too, so those sudden changes hurt me and left me anxious. At the end of the day, I want to feel reassured and I just want to feel that someone chooses me even at my worst and never leaves my hand just because situations get tough.' },
+      { who: 'santa', name: 'Santa 🎅', text: 'I do not want to tell his feelings on behalf of me, so you should ask him—all the answers are with him. My only job today is to give you as a present to that pabo, so you are his Christmas present 🎁.' },
+      { who: 'lilly', name: 'Lilly 🕊️', text: 'Will he accept it then?' }
     ];
 
     let msgIdx = 0;
@@ -445,13 +634,14 @@
     document.getElementById('openEnvelopeBtn').addEventListener('click', () => showStage('stage5b'));
     document.getElementById('openGiftBtn').addEventListener('click', () => {
       showStage('finaleStage');
-      startNameCanvas();
-      startGardenCanvas();
+      startParticleFinale();
     });
 
-    /* 3. GLOWING "I LOVE YOU" IN 520 LANGUAGES FORMING "KARAN JII" */
-    function startNameCanvas() {
-      const canvas = document.getElementById('nameCanvas');
+    /* 3. REEL-STYLE 3D PARTICLE-TEXT FINALE:
+          TOP: 520 LANGUAGES FORMING "KARAN JII"
+          BOTTOM: PARTICLE-TEXT BOUQUET (2 SUNFLOWERS, LILIES, ROSES) + ORBITING HONEY BEE */
+    function startParticleFinale() {
+      const canvas = document.getElementById('particleCanvas');
       const ctx = canvas.getContext('2d');
       canvas.width = canvas.offsetWidth * 2;
       canvas.height = canvas.offsetHeight * 2;
@@ -476,7 +666,10 @@
         phrases520.push(basePhrases[i % basePhrases.length]);
       }
 
-      // Render "KARAN JII" offscreen to sample pixel targets
+      const particles = [];
+      let pIdx = 0;
+
+      // A) Sample "KARAN JII" text pixels in upper half
       const off = document.createElement('canvas');
       off.width = w;
       off.height = h;
@@ -484,30 +677,102 @@
       oCtx.fillStyle = '#fff';
       oCtx.textAlign = 'center';
       oCtx.textBaseline = 'middle';
-      oCtx.font = '900 44px Arial, sans-serif';
-      oCtx.fillText('KARAN', w / 2, h * 0.34);
-      oCtx.font = '900 38px Arial, sans-serif';
-      oCtx.fillText('JII', w / 2, h * 0.74);
+      oCtx.font = '900 42px Arial, sans-serif';
+      oCtx.fillText('KARAN', w / 2, 46);
+      oCtx.font = '900 34px Arial, sans-serif';
+      oCtx.fillText('JII', w / 2, 86);
 
-      const imgData = oCtx.getImageData(0, 0, w, h).data;
-      const particles = [];
-      const step = 6;
-      let pIdx = 0;
-
-      for (let y = 0; y < h; y += step) {
-        for (let x = 0; x < w; x += step) {
-          const alpha = imgData[(y * w + x) * 4 + 3];
-          if (alpha > 128) {
+      const textData = oCtx.getImageData(0, 0, w, 125).data;
+      for (let y = 0; y < 125; y += 5) {
+        for (let x = 0; x < w; x += 5) {
+          if (textData[(y * w + x) * 4 + 3] > 128) {
             particles.push({
               tx: x,
               ty: y,
               x: Math.random() * w,
               y: Math.random() * h,
-              label: phrases520[pIdx % phrases520.length],
-              color: pIdx % 3 === 0 ? '#ffd166' : (pIdx % 2 === 0 ? '#ff758f' : '#fda4af')
+              text: phrases520[pIdx % 520],
+              color: pIdx % 3 === 0 ? '#ffd166' : (pIdx % 2 === 0 ? '#fb7185' : '#fda4af'),
+              size: 5.2,
+              delay: (y / 125) * 45
             });
             pIdx++;
           }
+        }
+      }
+
+      // B) Helper to add micro-text particles forming realistic bouquet flowers
+      function addFlowerParticles(cx, cy, radius, petals, petalColor, centerColor, baseDelay) {
+        // Petals
+        for (let a = 0; a < Math.PI * 2; a += 0.14) {
+          const wave = Math.abs(Math.cos((petals / 2) * a));
+          for (let r = radius * 0.28; r <= radius * (0.45 + 0.55 * wave); r += 5.5) {
+            particles.push({
+              tx: cx + Math.cos(a) * r,
+              ty: cy + Math.sin(a) * r,
+              x: w / 2 + (Math.random() - 0.5) * 180,
+              y: h + 30,
+              text: phrases520[pIdx % 520],
+              color: petalColor,
+              size: 4.8,
+              delay: baseDelay + r * 0.4
+            });
+            pIdx++;
+          }
+        }
+        // Flower Center
+        for (let r = 0; r < radius * 0.34; r += 4) {
+          for (let a = 0; a < Math.PI * 2; a += 0.5) {
+            particles.push({
+              tx: cx + Math.cos(a) * r,
+              ty: cy + Math.sin(a) * r,
+              x: w / 2,
+              y: h + 30,
+              text: '♥',
+              color: centerColor,
+              size: 5.5,
+              delay: baseDelay
+            });
+          }
+        }
+      }
+
+      // Bouquet Center Coordinates
+      const bx = w / 2;
+      const by = 265;
+
+      // 2 Golden Sunflowers (Left & Right)
+      const sf1 = { x: bx - 68, y: by - 25 };
+      const sf2 = { x: bx + 68, y: by - 25 };
+      addFlowerParticles(sf1.x, sf1.y, 42, 16, '#facc15', '#78350f', 35);
+      addFlowerParticles(sf2.x, sf2.y, 42, 16, '#facc15', '#78350f', 45);
+
+      // White & Pink Lilies
+      addFlowerParticles(bx, by - 58, 38, 6, '#f8fafc', '#fde047', 40);
+      addFlowerParticles(bx - 36, by + 22, 34, 6, '#fbcfe8', '#fde047', 55);
+      addFlowerParticles(bx + 36, by + 22, 34, 6, '#fbcfe8', '#fde047', 55);
+
+      // Deep Red Roses
+      addFlowerParticles(bx, by - 4, 32, 10, '#f43f5e', '#881337', 50);
+      addFlowerParticles(bx - 88, by + 24, 28, 10, '#e11d48', '#881337', 65);
+      addFlowerParticles(bx + 88, by + 24, 28, 10, '#e11d48', '#881337', 65);
+
+      // Bouquet Wrapping Cone & Ribbon made of glowing "I Love You" micro-text
+      for (let row = 0; row < 14; row++) {
+        const halfW = 95 - row * 5.8;
+        const py = by + 56 + row * 7.5;
+        for (let px = bx - halfW; px <= bx + halfW; px += 9) {
+          particles.push({
+            tx: px,
+            ty: py,
+            x: bx,
+            y: h + 40,
+            text: phrases520[pIdx % 520],
+            color: row === 7 ? '#ffd166' : 'rgba(244, 114, 182, 0.78)',
+            size: 4.5,
+            delay: 70 + row * 2
+          });
+          pIdx++;
         }
       }
 
@@ -516,159 +781,64 @@
       setInterval(() => {
         tIdx = (tIdx + 1) % 520;
         ticker.textContent = `(${tIdx + 1}/520) ${phrases520[tIdx]} ❤️`;
-      }, 850);
-
-      function animateName() {
-        ctx.fillStyle = 'rgba(7, 5, 16, 0.28)';
-        ctx.fillRect(0, 0, w, h);
-        ctx.font = 'bold 5.5px sans-serif';
-        ctx.textAlign = 'center';
-
-        for (const pt of particles) {
-          pt.x += (pt.tx - pt.x) * 0.06;
-          pt.y += (pt.ty - pt.y) * 0.06;
-          ctx.fillStyle = pt.color;
-          ctx.fillText(pt.label, pt.x, pt.y);
-        }
-        requestAnimationFrame(animateName);
-      }
-      animateName();
-    }
-
-    /* 4. BLOOMING GARDEN: 2 SUNFLOWERS + 1 HONEY BEE + LILIES + ROSES */
-    function startGardenCanvas() {
-      const canvas = document.getElementById('gardenCanvas');
-      const ctx = canvas.getContext('2d');
-      canvas.width = canvas.offsetWidth * 2;
-      canvas.height = canvas.offsetHeight * 2;
-      ctx.scale(2, 2);
-      const w = canvas.offsetWidth;
-      const h = canvas.offsetHeight;
+      }, 800);
 
       let frame = 0;
-
-      function drawStem(x, topY, progress) {
-        const curY = h - (h - topY) * progress;
-        ctx.strokeStyle = '#22c55e';
-        ctx.lineWidth = 3.2;
-        ctx.beginPath();
-        ctx.moveTo(x, h);
-        ctx.quadraticCurveTo(x - 6, (h + curY) / 2, x, curY);
-        ctx.stroke();
-        return curY;
-      }
-
-      function drawSunflower(x, topY, progress) {
-        const y = drawStem(x, topY, progress);
-        if (progress <= 0.5) return;
-        const b = (progress - 0.5) / 0.5;
-        const petals = 18;
-        for (let i = 0; i < petals; i++) {
-          const ang = (i * Math.PI * 2) / petals + Math.sin(frame * 0.02) * 0.04;
-          ctx.save();
-          ctx.translate(x, y);
-          ctx.rotate(ang);
-          ctx.fillStyle = '#facc15';
-          ctx.beginPath();
-          ctx.ellipse(0, -18 * b, 4.5 * b, 13 * b, 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        }
-        ctx.fillStyle = '#451a03';
-        ctx.beginPath();
-        ctx.arc(x, y, 10 * b, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      function drawLily(x, topY, progress, color) {
-        const y = drawStem(x, topY, progress);
-        if (progress <= 0.55) return;
-        const b = (progress - 0.55) / 0.45;
-        for (let i = 0; i < 6; i++) {
-          const ang = (i * Math.PI * 2) / 6;
-          ctx.save();
-          ctx.translate(x, y);
-          ctx.rotate(ang);
-          ctx.fillStyle = color;
-          ctx.beginPath();
-          ctx.ellipse(0, -14 * b, 5 * b, 15 * b, 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        }
-        ctx.fillStyle = '#fde047';
-        ctx.beginPath();
-        ctx.arc(x, y, 3.5 * b, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      function drawRose(x, topY, progress) {
-        const y = drawStem(x, topY, progress);
-        if (progress <= 0.55) return;
-        const b = (progress - 0.55) / 0.45;
-        const layers = ['#9f1239', '#e11d48', '#fb7185'];
-        layers.forEach((col, idx) => {
-          ctx.fillStyle = col;
-          ctx.beginPath();
-          ctx.arc(x, y, (14 - idx * 3.5) * b, 0, Math.PI * 2);
-          ctx.fill();
-        });
-      }
-
-      function drawHoneyBee(bx, by) {
+      function drawHoneyBee(x, y) {
         ctx.save();
-        ctx.translate(bx, by);
-        // Wings
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
-        const wingFlap = Math.sin(frame * 0.45) * 3;
+        ctx.translate(x, y);
+        ctx.shadowColor = '#facc15';
+        ctx.shadowBlur = 14;
+
+        // Fluttering translucent wings
+        const flap = Math.sin(frame * 0.5) * 4;
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
         ctx.beginPath();
-        ctx.ellipse(-2, -7 + wingFlap, 5, 3, -0.4, 0, Math.PI * 2);
-        ctx.ellipse(3, -7 - wingFlap, 5, 3, 0.4, 0, Math.PI * 2);
+        ctx.ellipse(-3, -8 + flap, 6, 3.5, -0.4, 0, Math.PI * 2);
+        ctx.ellipse(3, -8 - flap, 6, 3.5, 0.4, 0, Math.PI * 2);
         ctx.fill();
-        // Body
+
+        // Golden Bee Body
         ctx.fillStyle = '#facc15';
         ctx.beginPath();
-        ctx.ellipse(0, 0, 8, 5, 0, 0, Math.PI * 2);
+        ctx.ellipse(0, 0, 9, 5.5, 0, 0, Math.PI * 2);
         ctx.fill();
-        // Stripes
-        ctx.strokeStyle = '#1e1b18';
-        ctx.lineWidth = 2;
+
+        // Black Stripes
+        ctx.strokeStyle = '#090d16';
+        ctx.lineWidth = 2.2;
         ctx.beginPath();
-        ctx.moveTo(-2, -4.5); ctx.lineTo(-2, 4.5);
-        ctx.moveTo(2, -4.5); ctx.lineTo(2, 4.5);
+        ctx.moveTo(-2.5, -5); ctx.lineTo(-2.5, 5);
+        ctx.moveTo(2.5, -5); ctx.lineTo(2.5, 5);
         ctx.stroke();
         ctx.restore();
       }
 
-      function animateGarden() {
-        ctx.clearRect(0, 0, w, h);
+      function animate() {
+        ctx.fillStyle = 'rgba(3, 4, 10, 0.34)';
+        ctx.fillRect(0, 0, w, h);
         frame++;
-        const p1 = Math.min(1, frame / 65);
-        const p2 = Math.min(1, Math.max(0, (frame - 12) / 65));
-        const p3 = Math.min(1, Math.max(0, (frame - 24) / 65));
 
-        // 2 Sunflowers
-        const sf1X = w * 0.22, sf1Y = h * 0.36;
-        const sf2X = w * 0.78, sf2Y = h * 0.36;
-        drawSunflower(sf1X, sf1Y, p1);
-        drawSunflower(sf2X, sf2Y, p1);
+        ctx.textAlign = 'center';
+        for (const pt of particles) {
+          if (frame < pt.delay) continue;
+          pt.x += (pt.tx - pt.x) * 0.065;
+          pt.y += (pt.ty - pt.y) * 0.065;
+          ctx.font = `bold ${pt.size}px sans-serif`;
+          ctx.fillStyle = pt.color;
+          ctx.fillText(pt.text, pt.x, pt.y);
+        }
 
-        // Lilies & Roses
-        drawLily(w * 0.38, h * 0.46, p2, '#ffffff');
-        drawRose(w * 0.50, h * 0.30, p2);
-        drawLily(w * 0.62, h * 0.46, p3, '#fbcfe8');
-        drawRose(w * 0.10, h * 0.54, p3);
-        drawRose(w * 0.90, h * 0.54, p3);
-
-        // 1 Honey Bee hovering right on top of the first sunflower
-        if (p1 > 0.8) {
-          const beeX = sf1X + Math.sin(frame * 0.05) * 6;
-          const beeY = sf1Y - 26 + Math.cos(frame * 0.08) * 3;
+        // Glowing Honey Bee hovering & orbiting over the left sunflower
+        if (frame > 75) {
+          const beeX = sf1.x + Math.cos(frame * 0.045) * 24;
+          const beeY = sf1.y - 34 + Math.sin(frame * 0.09) * 7;
           drawHoneyBee(beeX, beeY);
         }
 
-        requestAnimationFrame(animateGarden);
+        requestAnimationFrame(animate);
       }
-      animateGarden();
+      animate();
     }
   </script>
 </body>

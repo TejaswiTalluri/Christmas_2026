@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Karan Jii</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}canvas{display:block;margin:auto;height:100%;width:100%;object-fit:contain;cursor:pointer}</style>
+</head><body><canvas id="c" width="900" height="1300" aria-label="I love u words forming Karan Jii, then a bouquet with a flying bee. Tap to replay."></canvas>
+<script>
+const WORDS=["আমি তোমাকে ভালোবাসি","ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ","ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു","હું તને પ્રેમ કરું છું","ฉันรักคุณ","אני אוהב אותך","Ik hou van jou","Kocham cię","Jag älskar dig","Aku cinta kamu","Nakupenda","I love you","i love u","Te amo","Je t’aime","Ich liebe dich","Ti amo","Eu te amo","तुमसे प्यार है","నిన్ను ప్రేమిస్తున్నాను","உன்னை காதலிக்கிறேன்","愛してる","사랑해","我爱你","أحبك","Я тебя люблю","Seni seviyorum","Σ’ αγαπώ"];
+const cv=document.getElementById('c'), g=cv.getContext('2d');
+const W=900,H=1300,TAU=Math.PI*2,D=1400;
+const rnd=(a,b)=>a+Math.random()*(b-a), any=l=>l[Math.random()*l.length|0];
+const ease=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v);};
+
+/* word sprites: a soft coloured dab with the words on it */
+const cache={};
+function sprite(word,col){
+  const key=word+col;
+  if(!cache[key]){
+    const c=document.createElement('canvas'); c.width=220; c.height=56;
+    const x=c.getContext('2d');
+    x.font='bold 34px Georgia,serif'; x.textAlign='center'; x.textBaseline='middle';
+    x.fillStyle=col; x.fillText(word,110,28,214);
+    cache[key]=c;
+  }
+  return cache[key];
+}
+
+/* ---------- 3D bouquet ---------- */
+const pts=[];
+const add=(x,y,z,shades,light)=>pts.push({f:[x,y,z], col:shades[Math.max(0,Math.min(shades.length-1,light*shades.length|0))]});
+function head(cx,cy,cz,fn){           // tilt each flower so it faces outwards
+  const ay=cx/350, ax=(cy+90)/400;
+  fn((u,v,w,sh,l)=>{
+    const y=v*Math.cos(ax)+w*Math.sin(ax), z=w*Math.cos(ax)-v*Math.sin(ax);
+    add(cx+u*Math.cos(ay)+z*Math.sin(ay), cy+y, cz+z*Math.cos(ay)-u*Math.sin(ay), sh, l);
+  });
+}
+function sunflower(cx,cy,cz,R){
+  head(cx,cy,cz,put=>{
+    for(let ring=0;ring<2;ring++) for(let i=0;i<20;i++){
+      const a=i/20*TAU+ring*.16;
+      for(let j=0;j<6;j++) for(let k=-1;k<=1;k++){
+        const t=(j+.5)/6, r=R*(.46+(.56-ring*.1)*t), side=k*R*.11*Math.sin(Math.PI*Math.pow(t,.8));
+        put(Math.cos(a)*r-Math.sin(a)*side, Math.sin(a)*r+Math.cos(a)*side, ring*14-t*t*R*.2-Math.abs(k)*6,
+          ['#c96f00','#eb9500','#ffb800','#ffd21f','#ffe55c'], t*.8+(k?0:.2)-ring*.1);
+      }
+    }
+    for(let i=1;i<230;i++){
+      const a=i*2.39996, q=Math.sqrt(i/230);
+      put(Math.cos(a)*q*R*.46, Math.sin(a)*q*R*.46, 14+Math.sqrt(1-q*q*.9)*R*.18,
+        ['#241003','#3d1c05','#5e300a','#8a5210','#c08018'], q>.78 ? rnd(.6,1) : rnd(0,.5));
+    }
+  });
+}
+function rose(cx,cy,cz,R){
+  head(cx,cy,cz,put=>{
+    for(let L=0;L<5;L++) for(let i=0;i<4;i++){
+      const a=L*1.1+i*TAU/4;
+      for(let j=1;j<=4;j++) for(let k=0;k<5;k++){
+        const t=j/4, b=a+(k-2)*.34, r=R*(1-L*.17)*Math.sin(t*1.45);
+        put(Math.cos(b)*r, Math.sin(b)*r, L*R*.13+(1-Math.cos(t*1.45))*R*.5,
+          ['#3d0008','#650010','#900318','#bd0b25','#e52a40','#ff5c6c'], t*.75+(k%4?.12:-.05)-L*.04);
+      }
+    }
+  });
+}
+[[-120,-90,-90,75],[120,-90,-90,75],[0,-180,-100,80],[0,-290,20,68],[-112,-232,80,70],[112,-232,80,70],
+ [-232,-135,30,64],[232,-135,30,64],[0,45,190,64],[-95,75,160,54],[95,75,160,54]].forEach(f=>rose(...f));
+sunflower(-165,-35,110,95); sunflower(165,-35,110,95); sunflower(0,-125,140,128);
+for(let i=0;i<14;i++){                                   // leaves
+  const a=i/14*TAU;
+  for(let j=0;j<9;j++) for(let k=-2;k<=2;k++){
+    const t=j/9, r=130+t*190, w=k*17*Math.sin(Math.PI*t);
+    add(Math.cos(a)*r-Math.sin(a)*w, 20-t*(i%2?200:90)+Math.abs(k)*7, Math.sin(a)*r*.7+Math.cos(a)*w,
+      ['#0c2a10','#17461b','#246428','#388537'], t*.7+(k?0:.3));
+  }
+}
+for(let j=0;j<26;j++){                                   // paper wrap
+  const t=j/25, r=250-205*t, n=Math.round(r/4);
+  for(let i=0;i<n;i++){
+    const a=i/n*TAU;
+    add(Math.cos(a)*r, 55+t*285+(j?0:Math.sin(a*8)*18), Math.sin(a)*r*.82,
+      ['#6e4e30','#8c6841','#a98257','#c39b6c','#dab686'], .5+.4*Math.sin(a)+.1*Math.sin(a*9));
+  }
+}
+for(let t=0;t<TAU;t+=.07){                               // ribbon
+  for(const d of [-7,7]) add(Math.cos(t)*62, 310+d, Math.sin(t)*52, ['#d0102f','#f0324c'], Math.random());
+  for(const side of [-1,1]) add(side*(35+35*Math.cos(t)), 312+Math.sin(t)*25, 60, ['#c40c2a','#f0324c'], Math.random());
+  add((t<3.14?-1:1)*(t%3.14)*20, 320+(t%3.14)*30, 62, ['#c40c2a','#e82a45'], Math.random());
+}
+
+/* ---------- name filled with readable rows of words ---------- */
+const layer=()=>{const c=document.createElement('canvas'); c.width=W; c.height=700; return c;};
+const lettering=(x,dy)=>{
+  x.textAlign='center'; x.textBaseline='middle';
+  x.font='900 320px Georgia,serif'; x.fillText('Karan',450,180+dy,860);
+  x.font='900 340px Georgia,serif'; x.fillText('Jii',450,510+dy,860);
+};
+const nc=layer(), nx=nc.getContext('2d'); lettering(nx,0);
+const nameArt=document.createElement('canvas'); nameArt.width=W*2; nameArt.height=1400;
+const na=nameArt.getContext('2d'); na.scale(2,2);
+na.font='bold 16px Georgia,serif'; na.textBaseline='middle';
+for(let y=8,row=0;y<700;y+=18,row++){
+  let x=-(row*37%90);
+  for(let i=0;x<W;i++){
+    const word=(i+row)%3 ? 'i love u' : WORDS[(row*5+i)%WORDS.length];
+    na.fillStyle=['#ff5c8a','#ff8fb1','#ffc2d4'][(row+i)%3];
+    na.fillText(word,x,y); x+=na.measureText(word).width+8;
+  }
+}
+na.globalCompositeOperation='destination-in'; na.drawImage(nc,0,0);
+na.globalCompositeOperation='destination-over';
+na.globalAlpha=.13; na.fillStyle='#ff2e63'; lettering(na,0);
+const nd=nx.getImageData(0,0,W,700).data, spots=[];
+for(let y=0;y<700;y+=9) for(let x=0;x<W;x+=11) if(nd[(y*W+x)*4+3]>150) spots.push([x-450,y-350]);
+spots.sort(()=>Math.random()-.5);
+for(let i=pts.length-1;i>=0;i--) if(i%5<1) pts.splice(i,1);   // fewer, so words breathe
+pts.forEach((p,i)=>{
+  const [x,y]=spots[i%spots.length], word=i%5 ? 'i love u' : any(WORDS);
+  p.n=[x,y,0]; p.s=p.n;
+  p.ns=sprite(word,'#ff6f91'); p.fs=sprite(word,p.col); p.d=Math.random()*.4;
+});
+
+/* ---------- tiny star lights ---------- */
+const stars=Array.from({length:170},()=>({x:rnd(0,W),y:rnd(0,H),r:rnd(.5,1.7),p:rnd(0,TAU)}));
+function night(t){
+  g.fillStyle='#fff3c4';
+  for(const s of stars){
+    g.globalAlpha=.15+.85*Math.abs(Math.sin(t*1.6+s.p));
+    g.beginPath(); g.arc(s.x,s.y,s.r,0,TAU); g.fill();
+  }
+  g.globalAlpha=1;
+}
+
+/* ---------- close-up: large words with room to read ---------- */
+function wall(t,alpha){
+  g.save(); g.globalAlpha=alpha; g.translate(450,650);
+  const grow=.9+alpha*.2; g.scale(grow,grow);
+  g.textAlign='center'; g.textBaseline='middle'; g.font='bold 48px Georgia,serif';
+  for(let row=-5;row<=5;row++){
+    g.fillStyle=['#ff6f91','#ffd21f','#ffb3c6','#8fd6a0'][(row+8)%4];
+    let x=-700+((t*(row%2?28:-28))%120);
+    for(let i=0;x<600;i++){
+      const word=WORDS[(row*5+i*3+90)%WORDS.length], w=g.measureText(word).width;
+      g.fillText(word,x+w/2,row*105); x+=w+60;
+    }
+  }
+  g.restore(); g.textBaseline='alphabetic';
+}
+
+/* ---------- honey bee ---------- */
+function oval(x,y,rx,ry,rot,fill){
+  g.fillStyle=fill; g.beginPath(); g.ellipse(x,y,rx,ry,rot,0,TAU); g.fill();
+}
+function bee(t,asleep){
+  g.strokeStyle='#1a1005'; g.lineWidth=3; g.lineCap='round';
+  for(const lx of [-10,4,17]){ g.beginPath(); g.moveTo(lx,12); g.lineTo(lx-5,asleep?22:27); g.lineTo(lx,asleep?25:33); g.stroke(); }
+  g.beginPath(); g.moveTo(38,-10); g.quadraticCurveTo(48,-32,60,asleep?-16:-28);
+  g.moveTo(32,-12); g.quadraticCurveTo(36,-34,46,asleep?-28:-38); g.stroke();
+  g.save(); g.beginPath(); g.ellipse(-16,4,30,21,-.15,0,TAU); g.clip();
+  g.fillStyle='#f5ad0c'; g.fillRect(-50,-25,70,60);
+  g.fillStyle='#1f1304';
+  for(const sx of [-40,-23,-6]) g.fillRect(sx,-25,8,60);
+  g.restore();
+  oval(13,0,18,17,0,'#8a5a14'); oval(34,-2,13,13,0,'#22150a');
+  if(asleep){ g.strokeStyle='#f3d9a0'; g.lineWidth=1.8; g.beginPath(); g.arc(39,-7,5,.3,2.8); g.stroke(); }
+  else { oval(39,-4,5,8,.3,'#000'); oval(41,-7,1.5,2,0,'#fff'); }
+  const flap=asleep ? 0 : Math.sin(t*60)*.45;
+  for(const [off,len] of [[-.35,36],[.15,28]]){
+    g.save(); g.translate(8,-13); g.rotate((asleep?-2.85:-2)+off*(asleep?.4:1)+flap);
+    oval(len,0,len,len*(asleep?.24:.36),0,'rgba(220,240,255,.55)');
+    g.strokeStyle='#ffffffaa'; g.lineWidth=1;
+    g.beginPath(); g.moveTo(0,0); g.lineTo(len*1.7,0); g.stroke(); g.restore();
+  }
+}
+
+/* ---------- camera and timeline ---------- */
+let start=null, drag=0, last=null;
+cv.onpointerdown=e=>{last=e.clientX; cv.moved=false;};
+cv.onpointermove=e=>{if(last!==null){drag+=(e.clientX-last)*.008; if(Math.abs(e.clientX-last)>2) cv.moved=true; last=e.clientX;}};
+cv.onpointerup=cv.onpointercancel=()=>{if(!cv.moved) start=null; last=null;};
+cv.style.touchAction='none';
+
+pts.forEach(o=>o.s=[rnd(-750,750),rnd(-850,850),rnd(-600,400)]);
+const BEE=[10,-132,188];
+for(let i=0;i<220;i++){
+  const a=rnd(0,TAU), r=Math.sqrt(Math.random()), x=Math.cos(a)*r*48, y=Math.sin(a)*r*24;
+  const col=x>18 ? '#8a5a14' : (Math.floor((x+60)/14)%2 ? '#8a5200' : '#ffc400');
+  pts.push({f:[BEE[0]+x,BEE[1]+y,BEE[2]], s:[rnd(-750,750),rnd(-850,850),rnd(-600,400)], fs:sprite('i love u',col), d:Math.random()*.4});
+}
+function script(text,y,size,colors){               // soft glowing script lettering
+  g.font=`${size}px "Great Vibes", cursive`; g.textAlign='center';
+  const q=g.createLinearGradient(200,y-size,700,y);
+  colors.forEach((c,i)=>q.addColorStop(i/(colors.length-1),c));
+  g.shadowColor=colors[0]; g.shadowBlur=22; g.fillStyle=q; g.fillText(text,450,y); g.shadowBlur=0;
+}
+function frame(now){
+  start??=now;
+  const t=(now-start)/1000, M=4;
+  g.globalAlpha=1; g.fillStyle='#000'; g.fillRect(0,0,W,H);
+  night(t);
+  const show=ease(t/.8)*(1-ease((t-M)/1.2));
+  if(show>0) wall(t,show);                         // opening: all the I love you messages
+  if(t>M){
+    const calm=ease((t-M)/10);                     // one full turn, then rest
+    const yaw=(1-calm)*TAU+drag, cos=Math.cos(yaw), sin=Math.sin(yaw), pc=Math.cos(.3), ps=Math.sin(.3);
+    const view=([x,y,d])=>{
+      const rx=x*cos+d*sin, z1=d*cos-x*sin;
+      const ry=y*pc+z1*ps, rz=z1*pc-y*ps, q=1100/(1100-rz)*1.12;
+      return [450+rx*q, 690+(ry+40)*q, q, rz];
+    };
+    const list=pts.map(o=>{
+      const b=ease((t-M-o.d*8)/3.5), swirl=Math.sin(b*Math.PI)*180;
+      const v=[0,1,2].map(i=>o.s[i]+(o.f[i]-o.s[i])*b);
+      v[0]+=Math.cos(o.d*16)*swirl; v[2]+=Math.sin(o.d*16)*swirl;
+      return [view(v), o.fs];
+    }).sort((a,b)=>a[0][3]-b[0][3]);
+    for(const [[x,y,q,z],img] of list){
+      if(x<-60||x>W+60||y<-30||y>H+30) continue;
+      g.globalAlpha=ease(t-M)*Math.max(.3,Math.min(1,.72+z/420));   // far words fade: depth
+      g.drawImage(img,x-22*q,y-5.6*q,44*q,11.2*q);
+    }
+    const facing=Math.max(0,cos);
+    g.globalAlpha=ease((t-M-9)/2)*facing;
+    const [x,y,q]=view(BEE), breathe=1+Math.sin(t*2)*.025;
+    g.save(); g.translate(x,y); g.rotate(.12); g.scale(q*1.1,q*1.1*breathe); g.shadowColor='#fff1b0'; g.shadowBlur=9; bee(t,true); g.restore();
+    g.font='italic bold 30px Georgia,serif'; g.fillStyle='#fff';
+    for(let i=0;i<3;i++){                                   // z z z
+      const k=(t*.35+i/3)%1;
+      g.globalAlpha=ease((t-M-11))*facing*Math.sin(k*Math.PI);
+      g.fillText('z',x+55+k*40,y-30-k*75);
+    }
+    g.globalAlpha=ease((t-M-11)/2);
+    script('For You My Love',170,104,['#ffe9b0','#ffc9a3','#ff9ec4']);
+    g.globalAlpha=ease((t-M-13)/2);
+    script('Merry Christmas',1255,96,['#ffe9b0','#fff8e1','#f6c66b']);
+  }
+  g.globalAlpha=1;
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script></body></html>

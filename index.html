@@ -67,7 +67,7 @@
       position: relative;
       z-index: 4;
       width: 100%;
-      max-width: 560px;
+      max-width: 660px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -76,7 +76,7 @@
 
     /* Side Avatars: Santa (Left) & Lilly Bird (Right) */
     .side-avatar {
-      width: 68px;
+      width: 92px;
       flex-shrink: 0;
       text-align: center;
       animation: floatSlow 3.5s ease-in-out infinite;
@@ -90,8 +90,8 @@
     }
 
     .avatar-circle {
-      width: 62px;
-      height: 62px;
+      width: 88px;
+      height: 88px;
       margin: 0 auto 5px;
       border-radius: 50%;
       display: flex;
@@ -109,9 +109,15 @@
       text-shadow: 0 2px 6px #000;
     }
 
-    @media (max-width: 520px) {
-      .stage-wrapper { flex-direction: column; }
+    @media (max-width: 640px) {
+      .stage-wrapper { flex-wrap: wrap; justify-content: space-between; }
+      .side-avatar.left { order: 1; } .side-avatar.right { order: 2; }
+      .side-avatar + div:not(.side-avatar) { order: 3; }
+      .chat-box { max-height: 46vh; }
     }
+    #gift { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #000; z-index: 10; }
+    #musicBtn { position: fixed; right: 12px; bottom: 12px; z-index: 11; width: 44px; height: 44px; border-radius: 50%;
+      border: 1px solid #ffd166; background: #0a1020cc; color: #fff; font-size: 20px; cursor: pointer; }
 
     .card {
       width: 100%;
@@ -318,16 +324,13 @@
     <!-- Left Side: Santa Face -->
     <div class="side-avatar left" id="santaAvatar">
       <div class="avatar-circle">
-        <svg width="44" height="44" viewBox="0 0 64 64">
-          <circle cx="32" cy="36" r="18" fill="#fed7aa"/>
-          <path d="M14 26 Q32 4 50 26 Z" fill="#dc2626"/>
-          <rect x="12" y="23" width="40" height="7" rx="3.5" fill="#ffffff"/>
-          <circle cx="51" cy="14" r="5" fill="#ffffff"/>
-          <path d="M15 37 Q32 58 49 37 Q44 54 32 55 Q20 54 15 37 Z" fill="#ffffff"/>
-          <circle cx="26" cy="33" r="2.2" fill="#1e293b"/>
-          <circle cx="38" cy="33" r="2.2" fill="#1e293b"/>
-          <circle cx="32" cy="37" r="3" fill="#f87171"/>
-        </svg>
+        <svg width="76" height="76" viewBox="0 0 64 64">
+<path d="M12 32 Q6 62 32 62 Q58 62 52 32Z" fill="#fff"/><circle cx="32" cy="34" r="16" fill="#fdd5b1"/>
+<path d="M13 27 Q22 0 48 10 Q58 16 55 26 Q48 14 50 27Z" fill="#d7192d"/><rect x="12" y="22" width="40" height="8" rx="4" fill="#fff"/><circle cx="55" cy="27" r="5.5" fill="#fff"/>
+<g fill="#3b2314"><circle cx="25.5" cy="35" r="2.6"/><circle cx="38.5" cy="35" r="2.6"/></g>
+<g fill="#ff8a8a" opacity=".7"><circle cx="21" cy="41" r="3.4"/><circle cx="43" cy="41" r="3.4"/></g>
+<path d="M32 43 Q22 39 18 49 Q27 52 32 46 Q37 52 46 49 Q42 39 32 43Z" fill="#fff" stroke="#d8dee9"/><circle cx="32" cy="40.5" r="3.6" fill="#f28b82"/>
+</svg>
       </div>
       <div class="avatar-label">Santa 🎅</div>
     </div>
@@ -400,33 +403,29 @@
         <button id="openGiftBtn" class="btn btn-primary" style="margin-top:14px;">Open Your Virtual Gift 🌻🐝🌹❄️</button>
       </div>
 
-      <!-- STAGE 6: REEL-STYLE "KARAN JII" IN 520 LANGUAGES + 3D PARTICLE BOUQUET & HONEY BEE -->
-      <div id="finaleStage" class="card hidden">
-        <div class="header-badge">✨ Forever Yours • Merry Christmas ✨</div>
-        <canvas id="nameWordCanvas"></canvas>
-        <div id="langTicker" class="lang-ticker">I Love You ❤️</div>
-        <canvas id="bouquetParticleCanvas"></canvas>
-      </div>
     </div>
 
     <!-- Right Side: Lilly (Cute Balcony Lovebird) -->
     <div class="side-avatar right" id="lillyAvatar">
       <div class="avatar-circle">
-        <svg width="44" height="44" viewBox="0 0 64 64">
-          <ellipse cx="32" cy="36" rx="15" ry="17" fill="#38bdf8"/>
-          <ellipse cx="32" cy="40" rx="10" ry="11" fill="#f0f9ff"/>
-          <circle cx="32" cy="23" r="11" fill="#38bdf8"/>
-          <circle cx="28" cy="21" r="2.2" fill="#0f172a"/>
-          <circle cx="36" cy="21" r="2.2" fill="#0f172a"/>
-          <polygon points="30,24 34,24 32,29" fill="#f59e0b"/>
-          <path d="M23 15 Q32 4 41 15 Z" fill="#dc2626"/>
-          <rect x="22" y="13" width="20" height="4" rx="2" fill="#ffffff"/>
-          <circle cx="41" cy="8" r="3" fill="#ffffff"/>
-        </svg>
+        <svg width="76" height="76" viewBox="0 0 64 64">
+<ellipse cx="32" cy="36" rx="23" ry="24" fill="#fff"/>
+<path d="M10 34 Q4 48 20 52 Q18 42 10 34Z M54 34 Q60 48 44 52 Q46 42 54 34Z" fill="#e5e7eb"/>
+<g fill="#9ca3af"><circle cx="24" cy="17" r="2.2"/><circle cx="31" cy="14.5" r="1.4"/><circle cx="13" cy="42" r="2"/><circle cx="17" cy="48" r="1.4"/><circle cx="51" cy="42" r="2"/><circle cx="47" cy="48" r="1.4"/><circle cx="27" cy="53" r="1.8"/><circle cx="36" cy="55" r="1.4"/></g>
+<g fill="#1f2937"><ellipse cx="23.5" cy="31" rx="4.2" ry="5"/><ellipse cx="40.5" cy="31" rx="4.2" ry="5"/></g>
+<g fill="#fff"><circle cx="25" cy="29" r="1.7"/><circle cx="42" cy="29" r="1.7"/></g>
+<path d="M19 28l-4-3M45 28l4-3" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<g fill="#fda4af" opacity=".8"><circle cx="17" cy="39" r="3.5"/><circle cx="47" cy="39" r="3.5"/></g>
+<path d="M27.5 37 Q32 34 36.5 37 L32 43Z" fill="#fb923c"/>
+<path d="M42 13 L53 6 L52 19Z M42 13 L32 5 L33 18Z" fill="#f43f5e"/><circle cx="42" cy="13" r="3.2" fill="#be123c"/>
+<path d="M26 59v4M38 59v4" stroke="#fb923c" stroke-width="2.5" stroke-linecap="round"/>
+</svg>
       </div>
       <div class="avatar-label">Lilly 🕊️</div>
     </div>
   </div>
+
+  <button id="musicBtn" aria-label="Music on or off">🔇</button>
 
   <script>
     /* 0. BUILD TOP CHRISTMAS LIGHTS */
@@ -453,7 +452,7 @@
       const h = bgCanvas.height;
 
       flakes = [];
-      for (let i = 0; i < 180; i++) {
+      for (let i = 0; i < 460; i++) {
         flakes.push({
           x: Math.random() * w,
           y: Math.random() * h,
@@ -537,30 +536,55 @@
     }
 
     function drawBalconyBirds(w, h) {
-      const bx = w - 85;
-      const by = h - 36;
-      bCtx.strokeStyle = '#cbd5e1';
-      bCtx.lineWidth = 3;
-      bCtx.beginPath();
-      bCtx.moveTo(bx - 45, by + 8);
-      bCtx.quadraticCurveTo(bx, by + 2, bx + 55, by + 6);
-      bCtx.stroke();
+      const bx = w - 85, by = h - 40;
+      for (const [dx, c] of [[-10, '#f8fafc'], [10, '#e5e7eb']]) {
+        bCtx.fillStyle = c; bCtx.beginPath();
+        bCtx.ellipse(bx + dx, by, 9, 11, 0, 0, Math.PI * 2); bCtx.arc(bx + dx * 0.7, by - 12, 6, 0, Math.PI * 2); bCtx.fill();
+      }
+      bCtx.fillStyle = '#fb7185'; bCtx.font = '14px serif'; bCtx.fillText('♥', bx - 5, by - 24);
+    }
 
-      bCtx.fillStyle = '#e2e8f0';
-      bCtx.beginPath();
-      bCtx.ellipse(bx - 10, by - 4, 8, 10, -0.15, 0, Math.PI * 2);
-      bCtx.arc(bx - 7, by - 14, 5.5, 0, Math.PI * 2);
-      bCtx.fill();
+    /* moon painted once: shaded disc with soft maria and craters */
+    const moon = document.createElement('canvas'); moon.width = moon.height = 200;
+    (() => {
+      const m = moon.getContext('2d');
+      const disc = m.createRadialGradient(80, 76, 10, 100, 100, 100);
+      disc.addColorStop(0, '#fffef4'); disc.addColorStop(0.7, '#ece9d8'); disc.addColorStop(1, '#bdbfc0');
+      m.fillStyle = disc; m.beginPath(); m.arc(100, 100, 99, 0, Math.PI * 2); m.fill(); m.clip();
+      const blot = (x, y, r, c) => { const q = m.createRadialGradient(x, y, 0, x, y, r);
+        q.addColorStop(0, c); q.addColorStop(1, 'rgba(0,0,0,0)'); m.fillStyle = q; m.fillRect(x - r, y - r, r * 2, r * 2); };
+      [[65,70,48],[115,55,34],[135,100,40],[90,115,30],[60,135,24]].forEach(c => blot(...c, 'rgba(105,112,125,0.42)'));
+      for (let i = 0; i < 90; i++) {
+        const x = Math.random() * 200, y = Math.random() * 200, r = Math.random() ** 3 * 10 + 1.5;
+        blot(x, y, r, 'rgba(90,95,105,0.35)');
+        m.strokeStyle = 'rgba(255,255,255,0.45)'; m.beginPath(); m.arc(x, y, r * 0.6, 0.2, 2.6); m.stroke();
+      }
+    })();
+    function drawMoon(w, h) {
+      const x = w * 0.8, y = h * 0.16, r = Math.max(34, Math.min(w, h) * 0.075);
+      const halo = bCtx.createRadialGradient(x, y, r * 0.9, x, y, r * 6);
+      halo.addColorStop(0, 'rgba(255,250,215,0.45)'); halo.addColorStop(0.25, 'rgba(190,215,255,0.16)'); halo.addColorStop(1, 'rgba(120,150,220,0)');
+      bCtx.fillStyle = halo; bCtx.fillRect(0, 0, w, h);
+      bCtx.drawImage(moon, x - r, y - r, r * 2, r * 2);
+    }
 
-      bCtx.fillStyle = '#bae6fd';
-      bCtx.beginPath();
-      bCtx.ellipse(bx + 9, by - 3, 7.5, 9.5, 0.18, 0, Math.PI * 2);
-      bCtx.arc(bx + 6, by - 13, 5, 0, Math.PI * 2);
-      bCtx.fill();
-
-      bCtx.fillStyle = '#fb7185';
-      bCtx.font = '12px serif';
-      bCtx.fillText('♥', bx - 4, by - 23);
+    function drawForest(w, h) {
+      [['#1b3452', 1.45, 62, 37], ['#102a35', 1.15, 26, 49], ['#06171a', 0.85, 0, 58]].forEach(([color, size, lift, gap], layer) => {
+        bCtx.fillStyle = color;
+        for (let i = 0, x = layer * 17; x < w + gap; i++, x += gap) {
+          const th = (90 + ((i * 47 + layer * 31) % 70)) * size, base = h - lift;
+          bCtx.beginPath(); bCtx.moveTo(x, base - th);
+          for (let k = 1; k <= 5; k++) { const y = base - th + th * k / 5, half = th * 0.06 * k + 4;
+            bCtx.lineTo(x + half, y); bCtx.lineTo(x + half * 0.45, y - 3); }
+          for (let k = 5; k >= 1; k--) { const y = base - th + th * k / 5, half = th * 0.06 * k + 4;
+            bCtx.lineTo(x - half * 0.45, y - 3); bCtx.lineTo(x - half, y); }
+          bCtx.fill();
+        }
+        bCtx.fillRect(0, h - lift - 2, w, lift + 2);
+      });
+      const snow = bCtx.createLinearGradient(0, h - 34, 0, h);
+      snow.addColorStop(0, 'rgba(215,230,255,0)'); snow.addColorStop(1, 'rgba(225,238,255,0.55)');
+      bCtx.fillStyle = snow; bCtx.fillRect(0, h - 34, w, 34);
     }
 
     function animateBg() {
@@ -574,28 +598,7 @@
       bCtx.fillStyle = skyGrad;
       bCtx.fillRect(0, 0, w, h);
 
-      const moonX = w * 0.80;
-      const moonY = h * 0.16;
-      const halo = bCtx.createRadialGradient(moonX, moonY, 20, moonX, moonY, 130);
-      halo.addColorStop(0, 'rgba(254, 249, 195, 0.55)');
-      halo.addColorStop(0.45, 'rgba(186, 230, 253, 0.14)');
-      halo.addColorStop(1, 'rgba(0, 0, 0, 0)');
-      bCtx.fillStyle = halo;
-      bCtx.beginPath();
-      bCtx.arc(moonX, moonY, 130, 0, Math.PI * 2);
-      bCtx.fill();
-
-      bCtx.fillStyle = '#fefce8';
-      bCtx.beginPath();
-      bCtx.arc(moonX, moonY, 32, 0, Math.PI * 2);
-      bCtx.fill();
-
-      bCtx.fillStyle = 'rgba(203, 213, 225, 0.35)';
-      bCtx.beginPath();
-      bCtx.arc(moonX - 10, moonY - 6, 6, 0, Math.PI * 2);
-      bCtx.arc(moonX + 9, moonY + 8, 8, 0, Math.PI * 2);
-      bCtx.arc(moonX + 4, moonY - 12, 4, 0, Math.PI * 2);
-      bCtx.fill();
+      drawMoon(w, h);
 
       if (fireworkFramesLeft > 0) {
         fireworkFramesLeft--;
@@ -642,9 +645,7 @@
         bCtx.restore();
       }
 
-      trees.forEach(t => drawPineTree(t.x, h, t.width, t.height));
-      bCtx.fillStyle = 'rgba(226, 232, 240, 0.16)';
-      bCtx.fillRect(0, h - 18, w, 18);
+      drawForest(w, h);
       drawBalconyBirds(w, h);
 
       for (const f of flakes) {
@@ -702,7 +703,7 @@
     nextChatBtn.addEventListener('click', addNextMessage);
 
     function showStage(id) {
-      ['stage1', 'stage2', 'stage3', 'stage4', 'stage5a', 'stage5b', 'finaleStage']
+      ['stage1', 'stage2', 'stage3', 'stage4', 'stage5a', 'stage5b']
         .forEach(s => document.getElementById(s).classList.add('hidden'));
       document.getElementById(id).classList.remove('hidden');
     }
@@ -717,298 +718,40 @@
 
     document.getElementById('openEnvelopeBtn').addEventListener('click', () => showStage('stage5b'));
     document.getElementById('openGiftBtn').addEventListener('click', () => {
-      showStage('finaleStage');
-      startNameWordsCanvas();
-      startParticleDotBouquet();
+      const gift = document.createElement('iframe');
+      gift.id = 'gift'; gift.title = 'Your gift'; gift.src = 'gift.html';
+      document.body.appendChild(gift);
     });
 
-    /* 3A. REEL-1 STYLE: "KARAN JII" FORMED OUT OF GLOWING MULTILINGUAL "I LOVE YOU" WORDS */
-    function startNameWordsCanvas() {
-      const canvas = document.getElementById('nameWordCanvas');
-      const ctx = canvas.getContext('2d');
-      canvas.width = canvas.offsetWidth * 2;
-      canvas.height = canvas.offsetHeight * 2;
-      ctx.scale(2, 2);
-      const w = canvas.offsetWidth;
-      const h = canvas.offsetHeight;
-
-      const basePhrases = [
-        "I Love You", "Nenu Ninnu Premistunnanu", "Main Tumse Pyar Karta Hoon", "Saranghae",
-        "Je t'aime", "Te Amo", "Ti Amo", "Ich Liebe Dich", "Aishiteru", "Wo Ai Ni",
-        "Ana Behibek", "Ya Lyublyu Tebya", "Eu Te Amo", "Ik Hou Van Jou", "Jag Älskar Dig",
-        "Jeg Elsker Deg", "Minä Rakastan Sinua", "Kocham Cię", "Miluji Tě", "Szeretlek",
-        "Te Iubesc", "Obicham Te", "Volim Te", "Ljubim Te", "S'agapo", "Seni Seviyorum",
-        "Ami Tomake Bhalobashi", "Naan Unnai Kadhalikkiren", "Njan Ninne Premikkunnu",
-        "Naanu Ninnannu Preetisuttene", "Mi Tujhyavar Prem Karto", "Hu Tane Prem Karu Chu",
-        "Main Tainu Pyar Karda Haan", "Mahal Kita", "Aku Cinta Kamu", "Saya Cinta Padamu",
-        "Chan Rak Khun", "Anh Yêu Em", "Nakupenda", "Ngiyakuthanda", "Aloha Au Ia Oe"
-      ];
-
-      const phrases520 = [];
-      for (let i = 0; i < 520; i++) phrases520.push(basePhrases[i % basePhrases.length]);
-
-      const off = document.createElement('canvas');
-      off.width = w;
-      off.height = h;
-      const oCtx = off.getContext('2d');
-      oCtx.fillStyle = '#fff';
-      oCtx.textAlign = 'center';
-      oCtx.textBaseline = 'middle';
-      oCtx.font = '900 54px Arial Black, Arial, sans-serif';
-      oCtx.fillText('KARAN', w / 2, h * 0.34);
-      oCtx.font = '900 44px Arial Black, Arial, sans-serif';
-      oCtx.fillText('JII', w / 2, h * 0.74);
-
-      const data = oCtx.getImageData(0, 0, w, h).data;
-      const wordParticles = [];
-      let idx = 0;
-
-      // Dense grid so the letters KARAN JII look crisp and unmistakable
-      for (let y = 0; y < h; y += 5) {
-        for (let x = 0; x < w; x += 6) {
-          if (data[(y * w + x) * 4 + 3] > 128) {
-            wordParticles.push({
-              tx: x,
-              ty: y,
-              x: w / 2 + (Math.random() - 0.5) * w,
-              y: h / 2 + (Math.random() - 0.5) * h,
-              text: phrases520[idx % 520],
-              color: idx % 4 === 0 ? '#ffd166' : (idx % 2 === 0 ? '#f43f5e' : '#fb7185'),
-              delay: (y / h) * 55
-            });
-            idx++;
-          }
-        }
+    /* MUSIC: uses music.mp3 if it is in the folder, otherwise a soft music-box "Silent Night" */
+    const musicBtn = document.getElementById('musicBtn');
+    const song = new Audio('music.mp3'); song.loop = true;
+    let audio, timer, playing = false;
+    function musicBox() {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      audio.resume();
+      // [semitones from middle C, beats]
+      const notes = [[7,1.5],[9,.5],[7,1],[4,3],[7,1.5],[9,.5],[7,1],[4,3],[14,2],[14,1],[11,3],[12,2],[12,1],[7,3],
+        [9,2],[9,1],[12,1.5],[11,.5],[9,1],[7,1.5],[9,.5],[7,1],[4,3],[9,2],[9,1],[12,1.5],[11,.5],[9,1],[7,1.5],[9,.5],[7,1],[4,3],
+        [14,2],[14,1],[17,1.5],[14,.5],[11,1],[12,3],[16,3],[12,1],[7,1],[4,1],[7,1.5],[5,.5],[2,1],[0,6]];
+      let at = audio.currentTime + 0.05;
+      for (const [n, beats] of notes) {
+        const o = audio.createOscillator(), v = audio.createGain();
+        o.type = 'triangle'; o.frequency.value = 523.25 * 2 ** (n / 12);
+        v.gain.setValueAtTime(0.0001, at); v.gain.exponentialRampToValueAtTime(0.12, at + 0.02);
+        v.gain.exponentialRampToValueAtTime(0.0001, at + beats * 0.55 + 0.5);
+        o.connect(v).connect(audio.destination); o.start(at); o.stop(at + beats * 0.55 + 0.6);
+        at += beats * 0.55;
       }
-
-      let tIdx = 0;
-      const ticker = document.getElementById('langTicker');
-      setInterval(() => {
-        tIdx = (tIdx + 1) % 520;
-        ticker.textContent = `(${tIdx + 1}/520) ${phrases520[tIdx]} ❤️`;
-      }, 800);
-
-      let frame = 0;
-      function animateWords() {
-        ctx.fillStyle = 'rgba(2, 2, 6, 0.32)';
-        ctx.fillRect(0, 0, w, h);
-        frame++;
-        ctx.font = 'bold 5.2px sans-serif';
-        ctx.textAlign = 'center';
-
-        for (const p of wordParticles) {
-          if (frame < p.delay) continue;
-          p.x += (p.tx - p.x) * 0.07;
-          p.y += (p.ty - p.y) * 0.07;
-          ctx.fillStyle = p.color;
-          ctx.fillText(p.text, p.x, p.y);
-        }
-        requestAnimationFrame(animateWords);
-      }
-      animateWords();
+      timer = setTimeout(musicBox, (at - audio.currentTime + 1) * 1000);
     }
-
-    /* 3B. REEL-2 STYLE: REALISTIC 3D PARTICLE-DOT FLOWER BOUQUET (SUNFLOWERS + RED ROSES + LILIES + WRAPPING) + HONEY BEE ON TOP */
-    function startParticleDotBouquet() {
-      const canvas = document.getElementById('bouquetParticleCanvas');
-      const ctx = canvas.getContext('2d');
-      canvas.width = canvas.offsetWidth * 2;
-      canvas.height = canvas.offsetHeight * 2;
-      ctx.scale(2, 2);
-      const w = canvas.offsetWidth;
-      const h = canvas.offsetHeight;
-
-      const dots = [];
-      const cx = w / 2;
-      const cy = 128;
-
-      function addDot(tx, ty, color, size, delay) {
-        dots.push({
-          tx, ty,
-          x: cx + (Math.random() - 0.5) * 260,
-          y: h + 30 + Math.random() * 80,
-          color,
-          size,
-          delay
-        });
-      }
-
-      // 1. Pink/Cream Origami Bouquet Wrapping Paper & Ribbon (3D shaded particle cloud)
-      for (let row = 0; row < 48; row++) {
-        const t = row / 48;
-        const halfW = 108 * (1 - t * 0.78);
-        const y = cy + 36 + row * 3.1;
-        for (let i = -halfW; i <= halfW; i += 3.2) {
-          const shade = Math.cos((i / (halfW || 1)) * 1.2);
-          const col = row > 22 && row < 27
-            ? '#f43f5e' // crimson silk bow band
-            : (shade > 0.4 ? '#fce7f3' : (shade > -0.2 ? '#f9a8d4' : '#be185d'));
-          addDot(cx + i, y + Math.abs(i) * 0.08, col, 1.5, row * 0.8);
-        }
-      }
-      // Back upper wrapping flare behind flowers
-      for (let a = -2.6; a <= -0.54; a += 0.025) {
-        for (let r = 68; r <= 116; r += 3.5) {
-          const px = cx + Math.cos(a) * r * 1.15;
-          const py = cy + 16 + Math.sin(a) * r * 0.92;
-          addDot(px, py, r > 105 ? '#fdf2f8' : '#f472b6', 1.45, 10);
-        }
-      }
-
-      // 2. Emerald Green Foliage Leaves
-      const leafAngles = [-2.5, -1.9, -1.2, -0.6, 0.2, 2.9];
-      leafAngles.forEach((ang, idx) => {
-        for (let d = 55; d <= 104; d += 3) {
-          const spread = Math.sin(((d - 55) / 49) * Math.PI) * 14;
-          for (let s = -spread; s <= spread; s += 3.2) {
-            const lx = cx + Math.cos(ang) * d - Math.sin(ang) * s;
-            const ly = cy + 10 + Math.sin(ang) * d + Math.cos(ang) * s;
-            addDot(lx, ly, s > 0 ? '#22c55e' : '#15803d', 1.5, 22 + idx * 3);
-          }
-        }
-      });
-
-      // 3. Detailed Sunflower Builder (Golden layered petals + dark textured seed disk)
-      function buildParticleSunflower(fx, fy, radius, delay) {
-        // Outer & inner golden ray petals
-        for (let layer = 0; layer < 2; layer++) {
-          const petals = 22;
-          const offset = layer * 0.14;
-          for (let p = 0; p < petals; p++) {
-            const baseA = (p * Math.PI * 2) / petals + offset;
-            for (let r = radius * 0.38; r <= radius * (layer === 0 ? 1.0 : 0.82); r += 2.2) {
-              const widthFactor = Math.sin(((r - radius * 0.38) / (radius * 0.62)) * Math.PI) * 0.13;
-              for (let da = -widthFactor; da <= widthFactor; da += 0.045) {
-                const col = layer === 0 ? '#facc15' : '#f59e0b';
-                addDot(fx + Math.cos(baseA + da) * r, fy + Math.sin(baseA + da) * r, col, 1.55, delay + r * 0.3);
-              }
-            }
-          }
-        }
-        // Rich dark-brown & amber seed center
-        for (let r = 0; r <= radius * 0.40; r += 2.3) {
-          const count = Math.max(1, Math.floor(r * 2.4));
-          for (let k = 0; k < count; k++) {
-            const a = (k * Math.PI * 2) / count + r * 0.5;
-            const col = r > radius * 0.28 ? '#92400e' : '#291509';
-            addDot(fx + Math.cos(a) * r, fy + Math.sin(a) * r, col, 1.6, delay);
-          }
-        }
-      }
-
-      // 4. Detailed Spiral Red Rose Builder (Layered 3D crimson & velvet petals)
-      function buildParticleRose(rx, ry, radius, delay) {
-        for (let r = 2; r <= radius; r += 2.2) {
-          const count = Math.floor(r * 3.1);
-          for (let k = 0; k < count; k++) {
-            const a = (k * Math.PI * 2) / count;
-            // Spiral petal ridge formula
-            const spiral = Math.sin(r * 0.42 + a * 3);
-            const col = spiral > 0.35
-              ? '#fb7185' // bright rose highlight edge
-              : (spiral > -0.25 ? '#e11d48' : '#881337'); // deep velvet shadow
-            addDot(rx + Math.cos(a) * r, ry + Math.sin(a) * r, col, 1.6, delay + r * 0.35);
-          }
-        }
-      }
-
-      // 5. Delicate Stargazer Lily Builder (White & soft pink speckled petals)
-      function buildParticleLily(lx, ly, radius, delay) {
-        const petals = 6;
-        for (let p = 0; p < petals; p++) {
-          const baseA = (p * Math.PI * 2) / petals + 0.25;
-          for (let r = 4; r <= radius; r += 2.3) {
-            const wAng = Math.sin((r / radius) * Math.PI) * 0.28;
-            for (let da = -wAng; da <= wAng; da += 0.055) {
-              const distFromCenter = Math.abs(da) / (wAng || 1);
-              const col = distFromCenter < 0.35 ? '#f472b6' : (distFromCenter < 0.75 ? '#fbcfe8' : '#ffffff');
-              addDot(lx + Math.cos(baseA + da) * r, ly + Math.sin(baseA + da) * r, col, 1.5, delay + r * 0.3);
-            }
-          }
-        }
-        addDot(lx, ly, '#fde047', 2.4, delay);
-      }
-
-      // Place 2 Prominent Golden Sunflowers
-      const sf1 = { x: cx - 56, y: cy - 28 };
-      const sf2 = { x: cx + 56, y: cy - 24 };
-      buildParticleSunflower(sf1.x, sf1.y, 38, 25);
-      buildParticleSunflower(sf2.x, sf2.y, 36, 32);
-
-      // Place Stargazer Lilies
-      buildParticleLily(cx, cy - 54, 34, 28);
-      buildParticleLily(cx - 24, cy + 28, 30, 42);
-
-      // Place Lush Red Roses
-      buildParticleRose(cx, cy - 2, 29, 36);
-      buildParticleRose(cx - 72, cy + 22, 26, 46);
-      buildParticleRose(cx + 68, cy + 24, 27, 46);
-      buildParticleRose(cx + 26, cy + 28, 25, 50);
-
-      let frame = 0;
-      function drawGlowingHoneyBee(bx, by) {
-        ctx.save();
-        ctx.translate(bx, by);
-        ctx.shadowColor = '#fde047';
-        ctx.shadowBlur = 16;
-
-        // Fluttering glowing wings
-        const flap = Math.sin(frame * 0.55) * 4.5;
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
-        ctx.beginPath();
-        ctx.ellipse(-3, -8 + flap, 6.5, 3.8, -0.45, 0, Math.PI * 2);
-        ctx.ellipse(3, -8 - flap, 6.5, 3.8, 0.45, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Golden glowing body
-        ctx.fillStyle = '#facc15';
-        ctx.beginPath();
-        ctx.ellipse(0, 0, 9.5, 5.8, 0, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Stripes
-        ctx.strokeStyle = '#090d16';
-        ctx.lineWidth = 2.2;
-        ctx.beginPath();
-        ctx.moveTo(-2.5, -5.2); ctx.lineTo(-2.5, 5.2);
-        ctx.moveTo(2.5, -5.2); ctx.lineTo(2.5, 5.2);
-        ctx.stroke();
-
-        // Tiny glowing trail sparkles behind the bee
-        ctx.fillStyle = '#fef08a';
-        ctx.beginPath();
-        ctx.arc(-14, Math.sin(frame * 0.2) * 3, 1.5, 0, Math.PI * 2);
-        ctx.arc(-20, Math.cos(frame * 0.2) * 4, 1.1, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      }
-
-      function animateBouquet() {
-        ctx.fillStyle = 'rgba(2, 2, 6, 0.34)';
-        ctx.fillRect(0, 0, w, h);
-        frame++;
-
-        for (const d of dots) {
-          if (frame < d.delay) continue;
-          d.x += (d.tx - d.x) * 0.065;
-          d.y += (d.ty - d.y) * 0.065;
-          ctx.fillStyle = d.color;
-          ctx.beginPath();
-          ctx.arc(d.x, d.y, d.size, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        // Honey bee fluttering & orbiting right on top of the bouquet & sunflowers
-        if (frame > 55) {
-          const beeX = cx + Math.sin(frame * 0.035) * 62;
-          const beeY = cy - 68 + Math.cos(frame * 0.07) * 10;
-          drawGlowingHoneyBee(beeX, beeY);
-        }
-
-        requestAnimationFrame(animateBouquet);
-      }
-      animateBouquet();
+    function setMusic(on) {
+      playing = on; musicBtn.textContent = on ? '🔊' : '🔇';
+      if (on) song.play().catch(() => { if (playing && !timer) musicBox(); });
+      else { song.pause(); clearTimeout(timer); timer = null; if (audio) { audio.close(); audio = null; } }
     }
+    musicBtn.addEventListener('click', e => { e.stopPropagation(); setMusic(!playing); });
+    document.addEventListener('click', () => setMusic(true), { once: true });   // browsers need a tap first
   </script>
 </body>
 </html>

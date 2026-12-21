@@ -116,8 +116,7 @@
       .chat-box { max-height: 46vh; }
     }
     #gift { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #000; z-index: 10; }
-    #musicBtn { position: fixed; right: 12px; bottom: 12px; z-index: 11; width: 44px; height: 44px; border-radius: 50%;
-      border: 1px solid #ffd166; background: #0a1020cc; color: #fff; font-size: 20px; cursor: pointer; }
+
 
     .card {
       width: 100%;
@@ -425,8 +424,6 @@
     </div>
   </div>
 
-  <button id="musicBtn" aria-label="Music on or off">🔇</button>
-
   <script>
     /* 0. BUILD TOP CHRISTMAS LIGHTS */
     const wire = document.getElementById('lightsWire');
@@ -722,36 +719,6 @@
       gift.id = 'gift'; gift.title = 'Your gift'; gift.src = 'gift.html';
       document.body.appendChild(gift);
     });
-
-    /* MUSIC: uses music.mp3 if it is in the folder, otherwise a soft music-box "Silent Night" */
-    const musicBtn = document.getElementById('musicBtn');
-    const song = new Audio('music.mp3'); song.loop = true;
-    let audio, timer, playing = false;
-    function musicBox() {
-      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
-      audio.resume();
-      // [semitones from middle C, beats]
-      const notes = [[7,1.5],[9,.5],[7,1],[4,3],[7,1.5],[9,.5],[7,1],[4,3],[14,2],[14,1],[11,3],[12,2],[12,1],[7,3],
-        [9,2],[9,1],[12,1.5],[11,.5],[9,1],[7,1.5],[9,.5],[7,1],[4,3],[9,2],[9,1],[12,1.5],[11,.5],[9,1],[7,1.5],[9,.5],[7,1],[4,3],
-        [14,2],[14,1],[17,1.5],[14,.5],[11,1],[12,3],[16,3],[12,1],[7,1],[4,1],[7,1.5],[5,.5],[2,1],[0,6]];
-      let at = audio.currentTime + 0.05;
-      for (const [n, beats] of notes) {
-        const o = audio.createOscillator(), v = audio.createGain();
-        o.type = 'triangle'; o.frequency.value = 523.25 * 2 ** (n / 12);
-        v.gain.setValueAtTime(0.0001, at); v.gain.exponentialRampToValueAtTime(0.12, at + 0.02);
-        v.gain.exponentialRampToValueAtTime(0.0001, at + beats * 0.55 + 0.5);
-        o.connect(v).connect(audio.destination); o.start(at); o.stop(at + beats * 0.55 + 0.6);
-        at += beats * 0.55;
-      }
-      timer = setTimeout(musicBox, (at - audio.currentTime + 1) * 1000);
-    }
-    function setMusic(on) {
-      playing = on; musicBtn.textContent = on ? '🔊' : '🔇';
-      if (on) song.play().catch(() => { if (playing && !timer) musicBox(); });
-      else { song.pause(); clearTimeout(timer); timer = null; if (audio) { audio.close(); audio = null; } }
-    }
-    musicBtn.addEventListener('click', e => { e.stopPropagation(); setMusic(!playing); });
-    document.addEventListener('click', () => setMusic(true), { once: true });   // browsers need a tap first
   </script>
 </body>
 </html>

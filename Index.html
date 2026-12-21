@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Christmas Surprise for My Pabo 🎄</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #1b2845 0%, #090d16 100%);
+      color: #fff;
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    /* Snow Canvas */
+    #snowCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 460px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 24px;
+      padding: 24px 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      animation: fadeUp 0.5s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .header-badge {
+      text-align: center;
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #ffd166;
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+
+    /* Chat Bubbles */
+    .chat-box {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 56vh;
+      overflow-y: auto;
+      padding-right: 4px;
+      margin-bottom: 18px;
+    }
+
+    .bubble {
+      padding: 12px 16px;
+      border-radius: 18px;
+      font-size: 14.5px;
+      line-height: 1.5;
+      max-width: 86%;
+      animation: popIn 0.35s ease;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.94); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .santa {
+      align-self: flex-start;
+      background: linear-gradient(135deg, #b91c1c, #7f1d1d);
+      border-bottom-left-radius: 4px;
+      border: 1px solid rgba(255, 215, 0, 0.25);
+    }
+
+    .lilly {
+      align-self: flex-end;
+      background: linear-gradient(135deg, #2563eb, #1e3a8a);
+      border-bottom-right-radius: 4px;
+    }
+
+    .sender {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      opacity: 0.85;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(239, 68, 68, 0.35);
+    }
+
+    .btn-primary:hover { transform: translateY(-2px); }
+
+    /* Popups */
+    .popup-box {
+      text-align: center;
+      padding: 10px 4px;
+    }
+
+    .popup-emoji { font-size: 54px; margin-bottom: 12px; }
+    .popup-title { font-size: 20px; font-weight: 700; margin-bottom: 10px; }
+    .popup-sub { font-size: 14px; color: #cbd5e1; margin-bottom: 22px; }
+
+    .btn-row {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+    }
+
+    .btn-yes {
+      flex: 1;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white;
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.35);
+    }
+
+    .btn-no {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.1);
+      color: #94a3b8;
+      cursor: not-allowed;
+      opacity: 0.5;
+      position: relative;
+    }
+
+    /* Envelope */
+    .envelope-wrap {
+      text-align: center;
+      padding: 20px 10px;
+      cursor: pointer;
+    }
+
+    .envelope {
+      width: 210px;
+      height: 140px;
+      margin: 0 auto 18px;
+      background: linear-gradient(135deg, #dc2626, #991b1b);
+      border-radius: 14px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 15px 35px rgba(220, 38, 38, 0.45);
+      border: 2px solid #ffd166;
+      transition: transform 0.3s ease;
+    }
+
+    .envelope:hover { transform: scale(1.05); }
+    .envelope span { font-size: 46px; }
+
+    /* Letter Paper */
+    .letter-paper {
+      background: #fffbeb;
+      color: #1e293b;
+      border-radius: 18px;
+      padding: 22px 18px;
+      line-height: 1.65;
+      font-size: 14.5px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+    }
+
+    .letter-paper h3 {
+      color: #b91c1c;
+      margin-bottom: 12px;
+      font-size: 18px;
+      text-align: center;
+    }
+
+    .letter-paper p { margin-bottom: 12px; }
+
+    /* Finale Screen */
+    #finaleStage {
+      text-align: center;
+    }
+
+    #gardenCanvas {
+      width: 100%;
+      height: 250px;
+      border-radius: 18px;
+      background: radial-gradient(circle at bottom, #132238 0%, #070b14 100%);
+      display: block;
+      margin-bottom: 14px;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    #nameMatrix {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.35);
+      border-radius: 16px;
+      padding: 14px 8px;
+      border: 1px solid rgba(255, 209, 102, 0.25);
+      overflow-x: auto;
+    }
+
+    .matrix-line {
+      font-family: 'Courier New', monospace;
+      font-size: 7.2px;
+      line-height: 1.15;
+      letter-spacing: 0.4px;
+      white-space: pre;
+      color: #fda4af;
+      font-weight: 700;
+    }
+
+    .lang-ticker {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #ffd166;
+      min-height: 20px;
+      font-weight: 600;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <canvas id="snowCanvas"></canvas>
+
+  <div class="container">
+    <!-- STAGE 1: SANTA & LILLY CONVERSATION CARDS -->
+    <div id="stage1" class="card">
+      <div class="header-badge">🎄 North Pole Express • Dec 25</div>
+      <div id="chatBox" class="chat-box"></div>
+      <button id="nextChatBtn" class="btn btn-primary">Tap to Continue 💬</button>
+    </div>
+
+    <!-- STAGE 2: POP-UP 1 -->
+    <div id="stage2" class="card hidden">
+      <div class="popup-box">
+        <div class="popup-emoji">🎁</div>
+        <div class="popup-title">Pabo, do you wish to take the present?</div>
+        <div class="popup-sub">(Hint: Santa disabled the "No" button for Christmas 😁)</div>
+        <div class="btn-row">
+          <button id="yes1Btn" class="btn btn-yes">YES ❤️</button>
+          <button class="btn btn-no" disabled title="Disabled by Santa!">NO 🚫</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STAGE 3: PRESENT UNLOCKED MESSAGE -->
+    <div id="stage3" class="card hidden">
+      <div class="popup-box">
+        <div class="popup-emoji">✨🎁✨</div>
+        <div class="popup-title">Hey! You got a lifetime present!</div>
+        <div class="popup-sub">Hold it tightly so no one can rob your present.</div>
+        <button id="toPopup2Btn" class="btn btn-primary">Continue ✨</button>
+      </div>
+    </div>
+
+    <!-- STAGE 4: POP-UP 2 -->
+    <div id="stage4" class="card hidden">
+      <div class="popup-box">
+        <div class="popup-emoji">🥰</div>
+        <div class="popup-title">Do you love your present?</div>
+        <div class="popup-sub">(Again, "No" is permanently out of order 😁)</div>
+        <div class="btn-row">
+          <button id="yes2Btn" class="btn btn-yes">YES 💕</button>
+          <button class="btn btn-no" disabled title="Disabled by Santa!">NO 🚫</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STAGE 5A: ENVELOPE -->
+    <div id="stage5a" class="card hidden">
+      <div class="envelope-wrap" id="openEnvelopeBtn">
+        <div class="header-badge">Special Delivery</div>
+        <div class="envelope"><span>✉️</span></div>
+        <div class="popup-title">Please open your Letter ✉️</div>
+        <div class="popup-sub">Tap the envelope to read</div>
+      </div>
+    </div>
+
+    <!-- STAGE 5B: LETTER -->
+    <div id="stage5b" class="card hidden">
+      <div class="letter-paper">
+        <h3>For My Peter ❤️</h3>
+        <p>I know Peter loves Lilly, and Lilly has been yearning for him to hold her hand again.</p>
+        <p>That's why Santa sent Lilly as a gift to Peter. <strong>1,900 kms</strong>, 2 different religions, cultures, and languages, not even knowing each other's existence—yet one single message made them one. It's not pure coincidence or luck; it's destiny—the red string made us one.</p>
+        <p>Neither of us is perfect, and we both stumbled when things got heavy. Yet even after all of it, neither of us let go—we still chose each other.</p>
+        <p>No matter what, Lilly is not leaving Peter, and here's to zero more days of silence again because...</p>
+        <p style="text-align:center; font-weight:700; color:#b91c1c;">I love you my pabo jii, and you're mine and only be mine ♥️</p>
+        <p style="text-align:center;">Here is your gift from your Lilly ✨💕</p>
+      </div>
+      <button id="openGiftBtn" class="btn btn-primary" style="margin-top:16px;">Open Your Virtual Gift 🌸❄️</button>
+    </div>
+
+    <!-- STAGE 6: FLOWERS + SNOW + 520 LANGUAGES FORMING KARAN -->
+    <div id="finaleStage" class="card hidden">
+      <div class="header-badge">🌸 Forever Yours • Karan 🌸</div>
+      <canvas id="gardenCanvas"></canvas>
+      <div id="nameMatrix"></div>
+      <div id="langTicker" class="lang-ticker">I Love You ❤️</div>
+    </div>
+  </div>
+
+  <script>
+    /* 1. SNOWFALL */
+    const snowCanvas = document.getElementById('snowCanvas');
+    const sCtx = snowCanvas.getContext('2d');
+    let flakes = [];
+    function resizeSnow() {
+      snowCanvas.width = window.innerWidth;
+      snowCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeSnow);
+    resizeSnow();
+
+    for (let i = 0; i < 90; i++) {
+      flakes.push({
+        x: Math.random() * snowCanvas.width,
+        y: Math.random() * snowCanvas.height,
+        r: Math.random() * 3 + 1,
+        d: Math.random() * 1 + 0.4
+      });
+    }
+    function drawSnow() {
+      sCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      sCtx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+      sCtx.beginPath();
+      for (const f of flakes) {
+        sCtx.moveTo(f.x, f.y);
+        sCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        f.y += f.d;
+        f.x += Math.sin(f.y * 0.01) * 0.4;
+        if (f.y > snowCanvas.height) {
+          f.y = -5;
+          f.x = Math.random() * snowCanvas.width;
+        }
+      }
+      sCtx.fill();
+      requestAnimationFrame(drawSnow);
+    }
+    drawSnow();
+
+    /* 2. SANTA CONVERSATION CARDS */
+    const messages = [
+      { who: 'santa', name: 'Santa 🎅', text: 'Get ready! You are being delivered as a Christmas gift to someone special.' },
+      { who: 'lilly', name: 'Lilly 💕', text: 'Wait—I am a human! How can I be a gift?' },
+      { who: 'santa', name: 'Santa 🎅', text: 'Because you belong with someone precious who knows how to treasure you.' },
+      { who: 'lilly', name: 'Lilly 💕', text: 'But Santa, he is an idiot and a pabo! He thinks I am always angry or irritating him, when really I worry about him 24/7 and keep him in every single prayer.' },
+      { who: 'santa', name: 'Santa 🎅', text: 'Ho ho! That is why your pabo calls you his kiddo. If he did not care, would he have pursued you across 1,900 kms? Would he have come back after everything? Would he still keep choosing you?' },
+      { who: 'lilly', name: 'Lilly 💕', text: 'You are right, Santa… neither of us is perfect, and we both stumbled when things got tough—yet neither of us let go of the other.' },
+      { who: 'santa', name: 'Santa 🎅', text: 'Exactly! My only job today is to deliver you as a Christmas present to that pabo. So you are officially his gift 🎁.' },
+      { who: 'lilly', name: 'Lilly 💕', text: 'Will he accept it then?' }
+    ];
+
+    let msgIdx = 0;
+    const chatBox = document.getElementById('chatBox');
+    const nextChatBtn = document.getElementById('nextChatBtn');
+
+    function addNextMessage() {
+      if (msgIdx < messages.length) {
+        const m = messages[msgIdx++];
+        const div = document.createElement('div');
+        div.className = `bubble ${m.who}`;
+        div.innerHTML = `<span class="sender">${m.name}</span>${m.text}`;
+        chatBox.appendChild(div);
+        chatBox.scrollTop = chatBox.scrollHeight;
+        if (msgIdx === messages.length) {
+          nextChatBtn.textContent = 'See What Happens Next 🎁';
+        }
+      } else {
+        showStage('stage2');
+      }
+    }
+    addNextMessage();
+    nextChatBtn.addEventListener('click', addNextMessage);
+
+    function showStage(id) {
+      ['stage1', 'stage2', 'stage3', 'stage4', 'stage5a', 'stage5b', 'finaleStage']
+        .forEach(s => document.getElementById(s).classList.add('hidden'));
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    document.getElementById('yes1Btn').addEventListener('click', () => showStage('stage3'));
+    document.getElementById('toPopup2Btn').addEventListener('click', () => showStage('stage4'));
+    document.getElementById('yes2Btn').addEventListener('click', () => showStage('stage5a'));
+    document.getElementById('openEnvelopeBtn').addEventListener('click', () => showStage('stage5b'));
+    document.getElementById('openGiftBtn').addEventListener('click', () => {
+      showStage('finaleStage');
+      startGarden();
+      renderNameFromLanguages();
+    });
+
+    /* 3. BLOOMING VIRTUAL LILIES & FLOWERS */
+    function startGarden() {
+      const canvas = document.getElementById('gardenCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = canvas.offsetWidth * 2;
+      canvas.height = canvas.offsetHeight * 2;
+      ctx.scale(2, 2);
+      const w = canvas.offsetWidth;
+      const h = canvas.offsetHeight;
+
+      const flowers = [
+        { x: w * 0.2, y: h * 0.42, color: '#f472b6', size: 26, delay: 0 },
+        { x: w * 0.5, y: h * 0.30, color: '#ffffff', size: 34, delay: 15 },
+        { x: w * 0.8, y: h * 0.42, color: '#fb7185', size: 26, delay: 30 },
+        { x: w * 0.35, y: h * 0.52, color: '#fde047', size: 22, delay: 45 },
+        { x: w * 0.65, y: h * 0.52, color: '#c084fc', size: 22, delay: 60 }
+      ];
+
+      let frame = 0;
+      function drawLily(f, progress) {
+        const stemTop = h - (h - f.y) * progress;
+        ctx.strokeStyle = '#22c55e';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(f.x, h);
+        ctx.quadraticCurveTo(f.x - 8, (h + stemTop) / 2, f.x, stemTop);
+        ctx.stroke();
+
+        if (progress > 0.6) {
+          const bloom = (progress - 0.6) / 0.4;
+          const petals = 6;
+          for (let i = 0; i < petals; i++) {
+            const angle = (i * Math.PI * 2) / petals + Math.sin(frame * 0.03) * 0.06;
+            ctx.save();
+            ctx.translate(f.x, stemTop);
+            ctx.rotate(angle);
+            ctx.fillStyle = f.color;
+            ctx.beginPath();
+            ctx.ellipse(0, -f.size * 0.55 * bloom, f.size * 0.24 * bloom, f.size * 0.6 * bloom, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+          ctx.fillStyle = '#facc15';
+          ctx.beginPath();
+          ctx.arc(f.x, stemTop, 4 * bloom, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function animateGarden() {
+        ctx.clearRect(0, 0, w, h);
+        frame++;
+        flowers.forEach(f => {
+          const p = Math.min(1, Math.max(0, (frame - f.delay) / 65));
+          drawLily(f, p);
+        });
+        requestAnimationFrame(animateGarden);
+      }
+      animateGarden();
+    }
+
+    /* 4. MULTILINGUAL "I LOVE YOU" FORMING "KARAN" */
+    function renderNameFromLanguages() {
+      const basePhrases = [
+        "I Love You", "Nenu Ninnu Premistunnanu", "Main Tumse Pyar Karta Hoon", "Saranghae",
+        "Je t'aime", "Te Amo", "Ti Amo", "Ich Liebe Dich", "Aishiteru", "Wo Ai Ni",
+        "Ana Behibek", "Ya Lyublyu Tebya", "Eu Te Amo", "Ik Hou Van Jou", "Jag Älskar Dig",
+        "Jeg Elsker Deg", "Jeg Elsker Dig", "Minä Rakastan Sinua", "Kocham Cię", "Miluji Tě",
+        "Szeretlek", "Te Iubesc", "Obicham Te", "Volim Te", "Ljubim Te", "S'agapo",
+        "Seni Seviyorum", "Ami Tomake Bhalobashi", "Naan Unnai Kadhalikkiren", "Njan Ninne Premikkunnu",
+        "Naanu Ninnannu Preetisuttene", "Mi Tujhyavar Prem Karto", "Hu Tane Prem Karu Chu",
+        "Main Tainu Pyar Karda Haan", "Mahal Kita", "Aku Cinta Kamu", "Saya Cinta Padamu",
+        "Chan Rak Khun", "Anh Yêu Em", "Nakupenda", "Ngiyakuthanda", "Ke A Go Rata",
+        "Mo Ni Fe Re", "Ina Son Ki", "Ahu Oha Ia Oe", "Aloha Au Ia Oe", "Tave Myliu",
+        "Es Tevi Mīlu", "Ma Armastan Sind", "Ég Elska Þig", "Tá Grá Agam Duit", "Rwy'n Dy Garu Di"
+      ];
+
+      // Expand to 520 multilingual variations for ticker & mosaic fill
+      const phrases520 = [];
+      for (let i = 0; i < 520; i++) {
+        phrases520.push(basePhrases[i % basePhrases.length]);
+      }
+
+      const font = {
+        K: ["10001","10010","10100","11000","10100","10010","10001"],
+        A: ["01110","10001","10001","11111","10001","10001","10001"],
+        R: ["11110","10001","10001","11110","10100","10010","10001"],
+        N: ["10001","11001","10101","10011","10001","10001","10001"]
+      };
+
+      const word = "KARAN";
+      const stream = phrases520.join(" ♥ ");
+      let ptr = 0;
+      const matrixEl = document.getElementById('nameMatrix');
+      matrixEl.innerHTML = "";
+
+      for (let row = 0; row < 7; row++) {
+        let line = "";
+        for (let c = 0; c < word.length; c++) {
+          const pattern = font[word[c]][row];
+          for (let col = 0; col < pattern.length; col++) {
+            if (pattern[col] === "1") {
+              line += stream.slice(ptr, ptr + 2);
+              ptr = (ptr + 2) % (stream.length - 10);
+            } else {
+              line += "  ";
+            }
+          }
+          line += "   ";
+        }
+        const div = document.createElement('div');
+        div.className = 'matrix-line';
+        div.textContent = line;
+        matrixEl.appendChild(div);
+      }
+
+      let tIdx = 0;
+      const ticker = document.getElementById('langTicker');
+      setInterval(() => {
+        tIdx = (tIdx + 1) % phrases520.length;
+        ticker.textContent = `(${tIdx + 1}/520) ${phrases520[tIdx]} ❤️`;
+      }, 900);
+    }
+  </script>
+</body>
+</html>

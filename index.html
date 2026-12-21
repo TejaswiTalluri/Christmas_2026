@@ -52,9 +52,15 @@
     .bulb:nth-child(4n+3) { background: #38bdf8; box-shadow: 0 0 14px #0ea5e9; animation-delay: 0.8s; }
     .bulb:nth-child(4n+4) { background: #4ade80; box-shadow: 0 0 14px #22c55e; animation-delay: 1.2s; }
 
+    .lights-wire.celebrate .bulb {
+      animation-duration: 0.35s;
+      transform: scale(1.32);
+      filter: brightness(1.5);
+    }
+
     @keyframes twinkle {
       0% { opacity: 0.45; transform: scale(0.92); }
-      100% { opacity: 1; transform: scale(1.12); }
+      100% { opacity: 1; transform: scale(1.15); }
     }
 
     .stage-wrapper {
@@ -105,19 +111,12 @@
 
     @media (max-width: 520px) {
       .stage-wrapper { flex-direction: column; }
-      .side-row-mobile {
-        display: flex;
-        justify-content: space-between;
-        width: 100%;
-        max-width: 440px;
-        margin-bottom: -8px;
-      }
     }
 
     .card {
       width: 100%;
       max-width: 440px;
-      background: rgba(10, 16, 32, 0.76);
+      background: rgba(10, 16, 32, 0.78);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid rgba(255, 215, 0, 0.25);
@@ -270,30 +269,39 @@
 
     .letter-paper p { margin-bottom: 11px; }
 
-    /* Finale Screen: Particle Text Name + Particle Bouquet */
+    /* Finale Screen */
     #finaleStage {
       max-width: 470px;
       padding: 14px 12px;
       text-align: center;
-      background: rgba(5, 6, 14, 0.88);
+      background: rgba(4, 5, 12, 0.92);
     }
 
-    #particleCanvas {
+    #nameWordCanvas {
       width: 100%;
-      height: 455px;
-      border-radius: 18px;
-      background: #03040a;
+      height: 145px;
+      border-radius: 16px;
+      background: #020206;
       display: block;
-      border: 1px solid rgba(255, 182, 193, 0.22);
+      border: 1px solid rgba(244, 63, 94, 0.3);
     }
 
     .lang-ticker {
-      margin-top: 9px;
-      font-size: 12.5px;
-      color: #ffd166;
+      margin: 7px 0 9px;
+      font-size: 12px;
+      color: #fda4af;
       font-weight: 700;
-      min-height: 18px;
-      text-shadow: 0 0 10px rgba(255, 209, 102, 0.55);
+      min-height: 16px;
+      letter-spacing: 0.4px;
+    }
+
+    #bouquetParticleCanvas {
+      width: 100%;
+      height: 310px;
+      border-radius: 16px;
+      background: radial-gradient(circle at center, #0e0a16 0%, #020206 100%);
+      display: block;
+      border: 1px solid rgba(255, 209, 102, 0.24);
     }
 
     .hidden { display: none !important; }
@@ -303,7 +311,7 @@
   <!-- Twinkling Christmas Lights -->
   <div class="lights-wire" id="lightsWire"></div>
 
-  <!-- Full-screen Moonlight, Snowfall, Forest & Balcony Birds Canvas -->
+  <!-- Full-screen Moonlight, Snowfall, Forest, Birds & Fireworks Canvas -->
   <canvas id="bgCanvas"></canvas>
 
   <div class="stage-wrapper">
@@ -372,7 +380,7 @@
       <!-- STAGE 5A: ENVELOPE -->
       <div id="stage5a" class="card hidden">
         <div class="envelope-wrap" id="openEnvelopeBtn">
-          <div class="header-badge">Special Delivery 🕊️</div>
+          <div class="header-badge">🎆 Celebration Delivery 🎆</div>
           <div class="envelope"><span>✉️</span></div>
           <div class="popup-title">Lilly sent you a letter, please open it ✉️</div>
           <div class="popup-sub">Tap the envelope to read</div>
@@ -392,11 +400,12 @@
         <button id="openGiftBtn" class="btn btn-primary" style="margin-top:14px;">Open Your Virtual Gift 🌻🐝🌹❄️</button>
       </div>
 
-      <!-- STAGE 6: 3D PARTICLE-TEXT "KARAN JII" + PARTICLE FLOWER BOUQUET & HONEY BEE -->
+      <!-- STAGE 6: REEL-STYLE "KARAN JII" IN 520 LANGUAGES + 3D PARTICLE BOUQUET & HONEY BEE -->
       <div id="finaleStage" class="card hidden">
-        <div class="header-badge">✨ 520 Languages of Love • Karan Jii ✨</div>
-        <canvas id="particleCanvas"></canvas>
+        <div class="header-badge">✨ Forever Yours • Merry Christmas ✨</div>
+        <canvas id="nameWordCanvas"></canvas>
         <div id="langTicker" class="lang-ticker">I Love You ❤️</div>
+        <canvas id="bouquetParticleCanvas"></canvas>
       </div>
     </div>
 
@@ -404,14 +413,12 @@
     <div class="side-avatar right" id="lillyAvatar">
       <div class="avatar-circle">
         <svg width="44" height="44" viewBox="0 0 64 64">
-          <!-- Cute pastel lovebird -->
           <ellipse cx="32" cy="36" rx="15" ry="17" fill="#38bdf8"/>
           <ellipse cx="32" cy="40" rx="10" ry="11" fill="#f0f9ff"/>
           <circle cx="32" cy="23" r="11" fill="#38bdf8"/>
           <circle cx="28" cy="21" r="2.2" fill="#0f172a"/>
           <circle cx="36" cy="21" r="2.2" fill="#0f172a"/>
           <polygon points="30,24 34,24 32,29" fill="#f59e0b"/>
-          <!-- Tiny Santa Hat on Lilly Bird -->
           <path d="M23 15 Q32 4 41 15 Z" fill="#dc2626"/>
           <rect x="22" y="13" width="20" height="4" rx="2" fill="#ffffff"/>
           <circle cx="41" cy="8" r="3" fill="#ffffff"/>
@@ -424,17 +431,20 @@
   <script>
     /* 0. BUILD TOP CHRISTMAS LIGHTS */
     const wire = document.getElementById('lightsWire');
-    for (let i = 0; i < 22; i++) {
+    for (let i = 0; i < 24; i++) {
       const b = document.createElement('div');
       b.className = 'bulb';
       wire.appendChild(b);
     }
 
-    /* 1. REALISTIC MOONLIGHT, PINE FOREST, BALCONY BIRDS & HEAVY SNOWFALL */
+    /* 1. REALISTIC MOONLIGHT, PINE FOREST, BALCONY BIRDS, SNOWFALL & FIREWORKS */
     const bgCanvas = document.getElementById('bgCanvas');
     const bCtx = bgCanvas.getContext('2d');
     let flakes = [];
     let trees = [];
+    let fireworks = [];
+    let sparks = [];
+    let fireworkFramesLeft = 0;
 
     function initScene() {
       bgCanvas.width = window.innerWidth;
@@ -467,6 +477,42 @@
     window.addEventListener('resize', initScene);
     initScene();
 
+    function launchFirework(x, targetY) {
+      const colors = ['#fde047', '#fb7185', '#38bdf8', '#4ade80', '#f472b6', '#f97316', '#ffffff'];
+      fireworks.push({
+        x: x || (Math.random() * bgCanvas.width * 0.8 + bgCanvas.width * 0.1),
+        y: bgCanvas.height - 20,
+        targetY: targetY || (Math.random() * bgCanvas.height * 0.35 + 60),
+        vy: -7.5 - Math.random() * 2.5,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      });
+    }
+
+    function explodeFirework(fw) {
+      const count = 64;
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.15;
+        const speed = Math.random() * 4.8 + 1.5;
+        sparks.push({
+          x: fw.x,
+          y: fw.y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          color: fw.color,
+          size: Math.random() * 2.6 + 1.5
+        });
+      }
+    }
+
+    function triggerCelebrationCrackers() {
+      fireworkFramesLeft = 480;
+      wire.classList.add('celebrate');
+      launchFirework(bgCanvas.width * 0.20, bgCanvas.height * 0.22);
+      launchFirework(bgCanvas.width * 0.50, bgCanvas.height * 0.15);
+      launchFirework(bgCanvas.width * 0.80, bgCanvas.height * 0.23);
+    }
+
     function drawPineTree(x, baseY, width, height) {
       bCtx.fillStyle = '#071318';
       for (let tier = 0; tier < 3; tier++) {
@@ -480,7 +526,6 @@
         bCtx.closePath();
         bCtx.fill();
 
-        // Subtle snow cap on pine tips
         bCtx.strokeStyle = 'rgba(226, 232, 240, 0.38)';
         bCtx.lineWidth = 2;
         bCtx.beginPath();
@@ -492,7 +537,6 @@
     }
 
     function drawBalconyBirds(w, h) {
-      // Two cute silhouette birds (Peter & Lilly) perched together on a snowy branch at bottom-right
       const bx = w - 85;
       const by = h - 36;
       bCtx.strokeStyle = '#cbd5e1';
@@ -502,21 +546,18 @@
       bCtx.quadraticCurveTo(bx, by + 2, bx + 55, by + 6);
       bCtx.stroke();
 
-      // Bird 1 (Peter)
       bCtx.fillStyle = '#e2e8f0';
       bCtx.beginPath();
       bCtx.ellipse(bx - 10, by - 4, 8, 10, -0.15, 0, Math.PI * 2);
       bCtx.arc(bx - 7, by - 14, 5.5, 0, Math.PI * 2);
       bCtx.fill();
 
-      // Bird 2 (Lilly leaning slightly toward Peter)
       bCtx.fillStyle = '#bae6fd';
       bCtx.beginPath();
       bCtx.ellipse(bx + 9, by - 3, 7.5, 9.5, 0.18, 0, Math.PI * 2);
       bCtx.arc(bx + 6, by - 13, 5, 0, Math.PI * 2);
       bCtx.fill();
 
-      // Tiny glowing heart between Peter & Lilly
       bCtx.fillStyle = '#fb7185';
       bCtx.font = '12px serif';
       bCtx.fillText('♥', bx - 4, by - 23);
@@ -526,15 +567,13 @@
       const w = bgCanvas.width;
       const h = bgCanvas.height;
 
-      // Deep realistic midnight sky gradient
       const skyGrad = bCtx.createRadialGradient(w * 0.78, h * 0.16, 15, w * 0.5, h * 0.4, h);
-      skyGrad.addColorStop(0, '#1e3a5f');
+      skyGrad.addColorStop(0, fireworkFramesLeft > 0 ? '#2b3a67' : '#1e3a5f');
       skyGrad.addColorStop(0.45, '#0b1528');
       skyGrad.addColorStop(1, '#03060f');
       bCtx.fillStyle = skyGrad;
       bCtx.fillRect(0, 0, w, h);
 
-      // Realistic Glowing Full Moon with soft halo
       const moonX = w * 0.80;
       const moonY = h * 0.16;
       const halo = bCtx.createRadialGradient(moonX, moonY, 20, moonX, moonY, 130);
@@ -551,7 +590,6 @@
       bCtx.arc(moonX, moonY, 32, 0, Math.PI * 2);
       bCtx.fill();
 
-      // Subtle moon craters
       bCtx.fillStyle = 'rgba(203, 213, 225, 0.35)';
       bCtx.beginPath();
       bCtx.arc(moonX - 10, moonY - 6, 6, 0, Math.PI * 2);
@@ -559,15 +597,56 @@
       bCtx.arc(moonX + 4, moonY - 12, 4, 0, Math.PI * 2);
       bCtx.fill();
 
-      // Christmas Pine Tree Forest Silhouette along the bottom
-      trees.forEach(t => drawPineTree(t.x, h, t.width, t.height));
+      if (fireworkFramesLeft > 0) {
+        fireworkFramesLeft--;
+        if (fireworkFramesLeft % 24 === 0) launchFirework();
+        if (fireworkFramesLeft === 0) wire.classList.remove('celebrate');
+      }
 
-      // Snowy Ground & Balcony Birds (Peter & Lilly)
+      for (let i = fireworks.length - 1; i >= 0; i--) {
+        const fw = fireworks[i];
+        fw.y += fw.vy;
+        bCtx.save();
+        bCtx.fillStyle = fw.color;
+        bCtx.shadowColor = fw.color;
+        bCtx.shadowBlur = 12;
+        bCtx.beginPath();
+        bCtx.arc(fw.x, fw.y, 3, 0, Math.PI * 2);
+        bCtx.fill();
+        bCtx.restore();
+
+        if (fw.y <= fw.targetY) {
+          explodeFirework(fw);
+          fireworks.splice(i, 1);
+        }
+      }
+
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const sp = sparks[i];
+        sp.x += sp.vx;
+        sp.y += sp.vy;
+        sp.vy += 0.055;
+        sp.alpha -= 0.015;
+        if (sp.alpha <= 0) {
+          sparks.splice(i, 1);
+          continue;
+        }
+        bCtx.save();
+        bCtx.globalAlpha = sp.alpha;
+        bCtx.fillStyle = sp.color;
+        bCtx.shadowColor = sp.color;
+        bCtx.shadowBlur = 10;
+        bCtx.beginPath();
+        bCtx.arc(sp.x, sp.y, sp.size, 0, Math.PI * 2);
+        bCtx.fill();
+        bCtx.restore();
+      }
+
+      trees.forEach(t => drawPineTree(t.x, h, t.width, t.height));
       bCtx.fillStyle = 'rgba(226, 232, 240, 0.16)';
       bCtx.fillRect(0, h - 18, w, 18);
       drawBalconyBirds(w, h);
 
-      // Dense Multi-layered Snowfall
       for (const f of flakes) {
         bCtx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
         bCtx.beginPath();
@@ -584,13 +663,13 @@
     }
     animateBg();
 
-    /* 2. SANTA & LILLY CONVERSATION CARDS (WITH YOUR EXACT UPDATED NOTE) */
+    /* 2. SANTA & LILLY CONVERSATION CARDS */
     const messages = [
       { who: 'santa', name: 'Santa 🎅', text: 'Get ready! You are being delivered as a Christmas gift to someone.' },
       { who: 'lilly', name: 'Lilly 🕊️', text: 'I am a human—how can I be a gift?' },
       { who: 'santa', name: 'Santa 🎅', text: 'Yes you are! That is why I am sending you to someone precious who knows how to treasure you.' },
       { who: 'lilly', name: 'Lilly 🕊️', text: 'But he is an idiot and a pabo… he does not understand my feelings. He thinks I am always angry, upset, or irritating him, when really I am worried about him, think about him 24/7, keep him in every prayer and wish, and he is my answer to all my blessings.' },
-      { who: 'santa', name: 'Santa 🎅', text: 'Haha, that is why your pabo calls you a kiddo! If he did not care, would he have pursued you? Would he come back after all this? Would he choose you again and again?' },
+      { who: 'santa', name: 'Santa 🎅', text: 'Haha, that is why your pabo calls you a kiddo! If he did not care, would he have pursued you? Would he have come back after all this? Would he choose you again and again?' },
       { who: 'lilly', name: 'Lilly 🕊️', text: 'But Santa, he once said he does not love me or want me in his life again…' },
       { who: 'santa', name: 'Santa 🎅', text: 'So you believe the word which he said only once in exhaustion or frustration, and not when he said he loves you a thousand times in those 28 days?' },
       { who: 'lilly', name: 'Lilly 🕊️', text: 'Yes, what you said was correct… but if he loves me, then why was he silent for 2+ months without talking with me when here I am bawling my eyes out as I miss him? Why did he smoke when he said he will not do it again? I felt sad and betrayed by him.' },
@@ -630,18 +709,22 @@
 
     document.getElementById('yes1Btn').addEventListener('click', () => showStage('stage3'));
     document.getElementById('toPopup2Btn').addEventListener('click', () => showStage('stage4'));
-    document.getElementById('yes2Btn').addEventListener('click', () => showStage('stage5a'));
+
+    document.getElementById('yes2Btn').addEventListener('click', () => {
+      triggerCelebrationCrackers();
+      showStage('stage5a');
+    });
+
     document.getElementById('openEnvelopeBtn').addEventListener('click', () => showStage('stage5b'));
     document.getElementById('openGiftBtn').addEventListener('click', () => {
       showStage('finaleStage');
-      startParticleFinale();
+      startNameWordsCanvas();
+      startParticleDotBouquet();
     });
 
-    /* 3. REEL-STYLE 3D PARTICLE-TEXT FINALE:
-          TOP: 520 LANGUAGES FORMING "KARAN JII"
-          BOTTOM: PARTICLE-TEXT BOUQUET (2 SUNFLOWERS, LILIES, ROSES) + ORBITING HONEY BEE */
-    function startParticleFinale() {
-      const canvas = document.getElementById('particleCanvas');
+    /* 3A. REEL-1 STYLE: "KARAN JII" FORMED OUT OF GLOWING MULTILINGUAL "I LOVE YOU" WORDS */
+    function startNameWordsCanvas() {
+      const canvas = document.getElementById('nameWordCanvas');
       const ctx = canvas.getContext('2d');
       canvas.width = canvas.offsetWidth * 2;
       canvas.height = canvas.offsetHeight * 2;
@@ -662,14 +745,8 @@
       ];
 
       const phrases520 = [];
-      for (let i = 0; i < 520; i++) {
-        phrases520.push(basePhrases[i % basePhrases.length]);
-      }
+      for (let i = 0; i < 520; i++) phrases520.push(basePhrases[i % basePhrases.length]);
 
-      const particles = [];
-      let pIdx = 0;
-
-      // A) Sample "KARAN JII" text pixels in upper half
       const off = document.createElement('canvas');
       off.width = w;
       off.height = h;
@@ -677,102 +754,30 @@
       oCtx.fillStyle = '#fff';
       oCtx.textAlign = 'center';
       oCtx.textBaseline = 'middle';
-      oCtx.font = '900 42px Arial, sans-serif';
-      oCtx.fillText('KARAN', w / 2, 46);
-      oCtx.font = '900 34px Arial, sans-serif';
-      oCtx.fillText('JII', w / 2, 86);
+      oCtx.font = '900 54px Arial Black, Arial, sans-serif';
+      oCtx.fillText('KARAN', w / 2, h * 0.34);
+      oCtx.font = '900 44px Arial Black, Arial, sans-serif';
+      oCtx.fillText('JII', w / 2, h * 0.74);
 
-      const textData = oCtx.getImageData(0, 0, w, 125).data;
-      for (let y = 0; y < 125; y += 5) {
-        for (let x = 0; x < w; x += 5) {
-          if (textData[(y * w + x) * 4 + 3] > 128) {
-            particles.push({
+      const data = oCtx.getImageData(0, 0, w, h).data;
+      const wordParticles = [];
+      let idx = 0;
+
+      // Dense grid so the letters KARAN JII look crisp and unmistakable
+      for (let y = 0; y < h; y += 5) {
+        for (let x = 0; x < w; x += 6) {
+          if (data[(y * w + x) * 4 + 3] > 128) {
+            wordParticles.push({
               tx: x,
               ty: y,
-              x: Math.random() * w,
-              y: Math.random() * h,
-              text: phrases520[pIdx % 520],
-              color: pIdx % 3 === 0 ? '#ffd166' : (pIdx % 2 === 0 ? '#fb7185' : '#fda4af'),
-              size: 5.2,
-              delay: (y / 125) * 45
+              x: w / 2 + (Math.random() - 0.5) * w,
+              y: h / 2 + (Math.random() - 0.5) * h,
+              text: phrases520[idx % 520],
+              color: idx % 4 === 0 ? '#ffd166' : (idx % 2 === 0 ? '#f43f5e' : '#fb7185'),
+              delay: (y / h) * 55
             });
-            pIdx++;
+            idx++;
           }
-        }
-      }
-
-      // B) Helper to add micro-text particles forming realistic bouquet flowers
-      function addFlowerParticles(cx, cy, radius, petals, petalColor, centerColor, baseDelay) {
-        // Petals
-        for (let a = 0; a < Math.PI * 2; a += 0.14) {
-          const wave = Math.abs(Math.cos((petals / 2) * a));
-          for (let r = radius * 0.28; r <= radius * (0.45 + 0.55 * wave); r += 5.5) {
-            particles.push({
-              tx: cx + Math.cos(a) * r,
-              ty: cy + Math.sin(a) * r,
-              x: w / 2 + (Math.random() - 0.5) * 180,
-              y: h + 30,
-              text: phrases520[pIdx % 520],
-              color: petalColor,
-              size: 4.8,
-              delay: baseDelay + r * 0.4
-            });
-            pIdx++;
-          }
-        }
-        // Flower Center
-        for (let r = 0; r < radius * 0.34; r += 4) {
-          for (let a = 0; a < Math.PI * 2; a += 0.5) {
-            particles.push({
-              tx: cx + Math.cos(a) * r,
-              ty: cy + Math.sin(a) * r,
-              x: w / 2,
-              y: h + 30,
-              text: '♥',
-              color: centerColor,
-              size: 5.5,
-              delay: baseDelay
-            });
-          }
-        }
-      }
-
-      // Bouquet Center Coordinates
-      const bx = w / 2;
-      const by = 265;
-
-      // 2 Golden Sunflowers (Left & Right)
-      const sf1 = { x: bx - 68, y: by - 25 };
-      const sf2 = { x: bx + 68, y: by - 25 };
-      addFlowerParticles(sf1.x, sf1.y, 42, 16, '#facc15', '#78350f', 35);
-      addFlowerParticles(sf2.x, sf2.y, 42, 16, '#facc15', '#78350f', 45);
-
-      // White & Pink Lilies
-      addFlowerParticles(bx, by - 58, 38, 6, '#f8fafc', '#fde047', 40);
-      addFlowerParticles(bx - 36, by + 22, 34, 6, '#fbcfe8', '#fde047', 55);
-      addFlowerParticles(bx + 36, by + 22, 34, 6, '#fbcfe8', '#fde047', 55);
-
-      // Deep Red Roses
-      addFlowerParticles(bx, by - 4, 32, 10, '#f43f5e', '#881337', 50);
-      addFlowerParticles(bx - 88, by + 24, 28, 10, '#e11d48', '#881337', 65);
-      addFlowerParticles(bx + 88, by + 24, 28, 10, '#e11d48', '#881337', 65);
-
-      // Bouquet Wrapping Cone & Ribbon made of glowing "I Love You" micro-text
-      for (let row = 0; row < 14; row++) {
-        const halfW = 95 - row * 5.8;
-        const py = by + 56 + row * 7.5;
-        for (let px = bx - halfW; px <= bx + halfW; px += 9) {
-          particles.push({
-            tx: px,
-            ty: py,
-            x: bx,
-            y: h + 40,
-            text: phrases520[pIdx % 520],
-            color: row === 7 ? '#ffd166' : 'rgba(244, 114, 182, 0.78)',
-            size: 4.5,
-            delay: 70 + row * 2
-          });
-          pIdx++;
         }
       }
 
@@ -784,61 +789,225 @@
       }, 800);
 
       let frame = 0;
-      function drawHoneyBee(x, y) {
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.shadowColor = '#facc15';
-        ctx.shadowBlur = 14;
+      function animateWords() {
+        ctx.fillStyle = 'rgba(2, 2, 6, 0.32)';
+        ctx.fillRect(0, 0, w, h);
+        frame++;
+        ctx.font = 'bold 5.2px sans-serif';
+        ctx.textAlign = 'center';
 
-        // Fluttering translucent wings
-        const flap = Math.sin(frame * 0.5) * 4;
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+        for (const p of wordParticles) {
+          if (frame < p.delay) continue;
+          p.x += (p.tx - p.x) * 0.07;
+          p.y += (p.ty - p.y) * 0.07;
+          ctx.fillStyle = p.color;
+          ctx.fillText(p.text, p.x, p.y);
+        }
+        requestAnimationFrame(animateWords);
+      }
+      animateWords();
+    }
+
+    /* 3B. REEL-2 STYLE: REALISTIC 3D PARTICLE-DOT FLOWER BOUQUET (SUNFLOWERS + RED ROSES + LILIES + WRAPPING) + HONEY BEE ON TOP */
+    function startParticleDotBouquet() {
+      const canvas = document.getElementById('bouquetParticleCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = canvas.offsetWidth * 2;
+      canvas.height = canvas.offsetHeight * 2;
+      ctx.scale(2, 2);
+      const w = canvas.offsetWidth;
+      const h = canvas.offsetHeight;
+
+      const dots = [];
+      const cx = w / 2;
+      const cy = 128;
+
+      function addDot(tx, ty, color, size, delay) {
+        dots.push({
+          tx, ty,
+          x: cx + (Math.random() - 0.5) * 260,
+          y: h + 30 + Math.random() * 80,
+          color,
+          size,
+          delay
+        });
+      }
+
+      // 1. Pink/Cream Origami Bouquet Wrapping Paper & Ribbon (3D shaded particle cloud)
+      for (let row = 0; row < 48; row++) {
+        const t = row / 48;
+        const halfW = 108 * (1 - t * 0.78);
+        const y = cy + 36 + row * 3.1;
+        for (let i = -halfW; i <= halfW; i += 3.2) {
+          const shade = Math.cos((i / (halfW || 1)) * 1.2);
+          const col = row > 22 && row < 27
+            ? '#f43f5e' // crimson silk bow band
+            : (shade > 0.4 ? '#fce7f3' : (shade > -0.2 ? '#f9a8d4' : '#be185d'));
+          addDot(cx + i, y + Math.abs(i) * 0.08, col, 1.5, row * 0.8);
+        }
+      }
+      // Back upper wrapping flare behind flowers
+      for (let a = -2.6; a <= -0.54; a += 0.025) {
+        for (let r = 68; r <= 116; r += 3.5) {
+          const px = cx + Math.cos(a) * r * 1.15;
+          const py = cy + 16 + Math.sin(a) * r * 0.92;
+          addDot(px, py, r > 105 ? '#fdf2f8' : '#f472b6', 1.45, 10);
+        }
+      }
+
+      // 2. Emerald Green Foliage Leaves
+      const leafAngles = [-2.5, -1.9, -1.2, -0.6, 0.2, 2.9];
+      leafAngles.forEach((ang, idx) => {
+        for (let d = 55; d <= 104; d += 3) {
+          const spread = Math.sin(((d - 55) / 49) * Math.PI) * 14;
+          for (let s = -spread; s <= spread; s += 3.2) {
+            const lx = cx + Math.cos(ang) * d - Math.sin(ang) * s;
+            const ly = cy + 10 + Math.sin(ang) * d + Math.cos(ang) * s;
+            addDot(lx, ly, s > 0 ? '#22c55e' : '#15803d', 1.5, 22 + idx * 3);
+          }
+        }
+      });
+
+      // 3. Detailed Sunflower Builder (Golden layered petals + dark textured seed disk)
+      function buildParticleSunflower(fx, fy, radius, delay) {
+        // Outer & inner golden ray petals
+        for (let layer = 0; layer < 2; layer++) {
+          const petals = 22;
+          const offset = layer * 0.14;
+          for (let p = 0; p < petals; p++) {
+            const baseA = (p * Math.PI * 2) / petals + offset;
+            for (let r = radius * 0.38; r <= radius * (layer === 0 ? 1.0 : 0.82); r += 2.2) {
+              const widthFactor = Math.sin(((r - radius * 0.38) / (radius * 0.62)) * Math.PI) * 0.13;
+              for (let da = -widthFactor; da <= widthFactor; da += 0.045) {
+                const col = layer === 0 ? '#facc15' : '#f59e0b';
+                addDot(fx + Math.cos(baseA + da) * r, fy + Math.sin(baseA + da) * r, col, 1.55, delay + r * 0.3);
+              }
+            }
+          }
+        }
+        // Rich dark-brown & amber seed center
+        for (let r = 0; r <= radius * 0.40; r += 2.3) {
+          const count = Math.max(1, Math.floor(r * 2.4));
+          for (let k = 0; k < count; k++) {
+            const a = (k * Math.PI * 2) / count + r * 0.5;
+            const col = r > radius * 0.28 ? '#92400e' : '#291509';
+            addDot(fx + Math.cos(a) * r, fy + Math.sin(a) * r, col, 1.6, delay);
+          }
+        }
+      }
+
+      // 4. Detailed Spiral Red Rose Builder (Layered 3D crimson & velvet petals)
+      function buildParticleRose(rx, ry, radius, delay) {
+        for (let r = 2; r <= radius; r += 2.2) {
+          const count = Math.floor(r * 3.1);
+          for (let k = 0; k < count; k++) {
+            const a = (k * Math.PI * 2) / count;
+            // Spiral petal ridge formula
+            const spiral = Math.sin(r * 0.42 + a * 3);
+            const col = spiral > 0.35
+              ? '#fb7185' // bright rose highlight edge
+              : (spiral > -0.25 ? '#e11d48' : '#881337'); // deep velvet shadow
+            addDot(rx + Math.cos(a) * r, ry + Math.sin(a) * r, col, 1.6, delay + r * 0.35);
+          }
+        }
+      }
+
+      // 5. Delicate Stargazer Lily Builder (White & soft pink speckled petals)
+      function buildParticleLily(lx, ly, radius, delay) {
+        const petals = 6;
+        for (let p = 0; p < petals; p++) {
+          const baseA = (p * Math.PI * 2) / petals + 0.25;
+          for (let r = 4; r <= radius; r += 2.3) {
+            const wAng = Math.sin((r / radius) * Math.PI) * 0.28;
+            for (let da = -wAng; da <= wAng; da += 0.055) {
+              const distFromCenter = Math.abs(da) / (wAng || 1);
+              const col = distFromCenter < 0.35 ? '#f472b6' : (distFromCenter < 0.75 ? '#fbcfe8' : '#ffffff');
+              addDot(lx + Math.cos(baseA + da) * r, ly + Math.sin(baseA + da) * r, col, 1.5, delay + r * 0.3);
+            }
+          }
+        }
+        addDot(lx, ly, '#fde047', 2.4, delay);
+      }
+
+      // Place 2 Prominent Golden Sunflowers
+      const sf1 = { x: cx - 56, y: cy - 28 };
+      const sf2 = { x: cx + 56, y: cy - 24 };
+      buildParticleSunflower(sf1.x, sf1.y, 38, 25);
+      buildParticleSunflower(sf2.x, sf2.y, 36, 32);
+
+      // Place Stargazer Lilies
+      buildParticleLily(cx, cy - 54, 34, 28);
+      buildParticleLily(cx - 24, cy + 28, 30, 42);
+
+      // Place Lush Red Roses
+      buildParticleRose(cx, cy - 2, 29, 36);
+      buildParticleRose(cx - 72, cy + 22, 26, 46);
+      buildParticleRose(cx + 68, cy + 24, 27, 46);
+      buildParticleRose(cx + 26, cy + 28, 25, 50);
+
+      let frame = 0;
+      function drawGlowingHoneyBee(bx, by) {
+        ctx.save();
+        ctx.translate(bx, by);
+        ctx.shadowColor = '#fde047';
+        ctx.shadowBlur = 16;
+
+        // Fluttering glowing wings
+        const flap = Math.sin(frame * 0.55) * 4.5;
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
         ctx.beginPath();
-        ctx.ellipse(-3, -8 + flap, 6, 3.5, -0.4, 0, Math.PI * 2);
-        ctx.ellipse(3, -8 - flap, 6, 3.5, 0.4, 0, Math.PI * 2);
+        ctx.ellipse(-3, -8 + flap, 6.5, 3.8, -0.45, 0, Math.PI * 2);
+        ctx.ellipse(3, -8 - flap, 6.5, 3.8, 0.45, 0, Math.PI * 2);
         ctx.fill();
 
-        // Golden Bee Body
+        // Golden glowing body
         ctx.fillStyle = '#facc15';
         ctx.beginPath();
-        ctx.ellipse(0, 0, 9, 5.5, 0, 0, Math.PI * 2);
+        ctx.ellipse(0, 0, 9.5, 5.8, 0, 0, Math.PI * 2);
         ctx.fill();
 
-        // Black Stripes
+        // Stripes
         ctx.strokeStyle = '#090d16';
         ctx.lineWidth = 2.2;
         ctx.beginPath();
-        ctx.moveTo(-2.5, -5); ctx.lineTo(-2.5, 5);
-        ctx.moveTo(2.5, -5); ctx.lineTo(2.5, 5);
+        ctx.moveTo(-2.5, -5.2); ctx.lineTo(-2.5, 5.2);
+        ctx.moveTo(2.5, -5.2); ctx.lineTo(2.5, 5.2);
         ctx.stroke();
+
+        // Tiny glowing trail sparkles behind the bee
+        ctx.fillStyle = '#fef08a';
+        ctx.beginPath();
+        ctx.arc(-14, Math.sin(frame * 0.2) * 3, 1.5, 0, Math.PI * 2);
+        ctx.arc(-20, Math.cos(frame * 0.2) * 4, 1.1, 0, Math.PI * 2);
+        ctx.fill();
         ctx.restore();
       }
 
-      function animate() {
-        ctx.fillStyle = 'rgba(3, 4, 10, 0.34)';
+      function animateBouquet() {
+        ctx.fillStyle = 'rgba(2, 2, 6, 0.34)';
         ctx.fillRect(0, 0, w, h);
         frame++;
 
-        ctx.textAlign = 'center';
-        for (const pt of particles) {
-          if (frame < pt.delay) continue;
-          pt.x += (pt.tx - pt.x) * 0.065;
-          pt.y += (pt.ty - pt.y) * 0.065;
-          ctx.font = `bold ${pt.size}px sans-serif`;
-          ctx.fillStyle = pt.color;
-          ctx.fillText(pt.text, pt.x, pt.y);
+        for (const d of dots) {
+          if (frame < d.delay) continue;
+          d.x += (d.tx - d.x) * 0.065;
+          d.y += (d.ty - d.y) * 0.065;
+          ctx.fillStyle = d.color;
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, d.size, 0, Math.PI * 2);
+          ctx.fill();
         }
 
-        // Glowing Honey Bee hovering & orbiting over the left sunflower
-        if (frame > 75) {
-          const beeX = sf1.x + Math.cos(frame * 0.045) * 24;
-          const beeY = sf1.y - 34 + Math.sin(frame * 0.09) * 7;
-          drawHoneyBee(beeX, beeY);
+        // Honey bee fluttering & orbiting right on top of the bouquet & sunflowers
+        if (frame > 55) {
+          const beeX = cx + Math.sin(frame * 0.035) * 62;
+          const beeY = cy - 68 + Math.cos(frame * 0.07) * 10;
+          drawGlowingHoneyBee(beeX, beeY);
         }
 
-        requestAnimationFrame(animate);
+        requestAnimationFrame(animateBouquet);
       }
-      animate();
+      animateBouquet();
     }
   </script>
 </body>

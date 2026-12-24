@@ -502,7 +502,42 @@
       }
     }
 
+    let fireworkAudioContext = null;
+    function playFireworkBurst(delayMs = 0) {
+      try {
+        fireworkAudioContext ||= new (window.AudioContext || window.webkitAudioContext)();
+        const ctx = fireworkAudioContext;
+        if (ctx.state === 'suspended') ctx.resume();
+        window.setTimeout(() => {
+          const t = ctx.currentTime;
+          // Short rising launch whistle followed by a bright, soft crackle.
+          const osc = ctx.createOscillator(), gain = ctx.createGain();
+          osc.type = 'sine'; osc.frequency.setValueAtTime(620, t);
+          osc.frequency.exponentialRampToValueAtTime(150, t + 0.34);
+          gain.gain.setValueAtTime(0.0001, t);
+          gain.gain.exponentialRampToValueAtTime(0.12, t + 0.025);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.38);
+          osc.connect(gain); gain.connect(ctx.destination); osc.start(t); osc.stop(t + 0.4);
+
+          const length = Math.floor(ctx.sampleRate * 0.42);
+          const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / length);
+          const noise = ctx.createBufferSource(), filter = ctx.createBiquadFilter(), popGain = ctx.createGain();
+          noise.buffer = buffer; filter.type = 'highpass'; filter.frequency.value = 900;
+          popGain.gain.setValueAtTime(0.0001, t + 0.22);
+          popGain.gain.exponentialRampToValueAtTime(0.16, t + 0.24);
+          popGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.62);
+          noise.connect(filter); filter.connect(popGain); popGain.connect(ctx.destination);
+          noise.start(t + 0.22); noise.stop(t + 0.64);
+        }, delayMs);
+      } catch (e) { /* visual fireworks still work if audio is unavailable */ }
+    }
+
     function triggerCelebrationCrackers() {
+      playFireworkBurst(0);
+      playFireworkBurst(550);
+      playFireworkBurst(1150);
       fireworkFramesLeft = 480;
       wire.classList.add('celebrate');
       launchFirework(bgCanvas.width * 0.20, bgCanvas.height * 0.22);
@@ -719,32 +754,23 @@
     });
 
     document.getElementById('openEnvelopeBtn').addEventListener('click', () => showStage('stage5b'));
-    const giftMusic = new Audio('love-song.mp3');
+    const giftMusic = new Audio('love-song-clip.mp3');
     giftMusic.preload = 'auto';
     giftMusic.loop = false;
     let giftFrame = null;
-
-    window.addEventListener('message', (event) => {
-      if (!giftFrame || event.source !== giftFrame.contentWindow || event.origin !== location.origin) return;
-      if (event.data?.type !== 'gift-music-control') return;
-      if (event.data.action === 'pause') giftMusic.pause();
-      if (event.data.action === 'play') giftMusic.play().catch(() => {});
-      giftFrame.contentWindow.postMessage({ type: 'gift-music-state', playing: !giftMusic.paused }, location.origin);
+    giftMusic.addEventListener('timeupdate', () => {
+      if (giftFrame?.contentWindow) {
+        giftFrame.contentWindow.postMessage({type:'gift-audio-time', time:giftMusic.currentTime}, location.origin);
+      }
     });
-
     document.getElementById('openGiftBtn').addEventListener('click', () => {
       giftMusic.currentTime = 0;
-      // Start audio directly inside the tap handler for mobile autoplay permission.
       giftMusic.play().catch(() => {});
       giftFrame = document.createElement('iframe');
-      giftFrame.id = 'gift';
-      giftFrame.title = 'Your gift';
+      giftFrame.id = 'gift'; giftFrame.title = 'Your gift';
       giftFrame.src = 'gift.html';
       document.body.appendChild(giftFrame);
     });
-  </script>
-<script>
-    window.addEventListener('pagehide', () => { if (giftMusic) giftMusic.pause(); });
   </script>
 </body>
 </html>

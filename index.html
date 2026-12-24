@@ -311,6 +311,36 @@
 
     .hidden { display: none !important; }
   </style>
+
+  <style>
+    #mainLyrics {
+      position: fixed;
+      z-index: 30;
+      left: 50%;
+      bottom: max(9px, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      width: min(94vw, 760px);
+      min-height: 26px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 5px 10px;
+      box-sizing: border-box;
+      color: #fff0d5;
+      text-align: center;
+      font: 14px/1.3 Georgia, serif;
+      letter-spacing: .1px;
+      text-shadow: 0 1px 5px #000, 0 0 8px rgba(255,190,120,.45);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity .35s ease;
+    }
+    #mainLyrics.visible { opacity: 1; }
+    @media (max-width: 480px) {
+      #mainLyrics { font-size: 12px; bottom: max(7px, env(safe-area-inset-bottom)); }
+    }
+  </style>
+
 </head>
 <body>
   <!-- Twinkling Christmas Lights -->
@@ -501,43 +531,7 @@
         });
       }
     }
-
-    let fireworkAudioContext = null;
-    function playFireworkBurst(delayMs = 0) {
-      try {
-        fireworkAudioContext ||= new (window.AudioContext || window.webkitAudioContext)();
-        const ctx = fireworkAudioContext;
-        if (ctx.state === 'suspended') ctx.resume();
-        window.setTimeout(() => {
-          const t = ctx.currentTime;
-          // Short rising launch whistle followed by a bright, soft crackle.
-          const osc = ctx.createOscillator(), gain = ctx.createGain();
-          osc.type = 'sine'; osc.frequency.setValueAtTime(620, t);
-          osc.frequency.exponentialRampToValueAtTime(150, t + 0.34);
-          gain.gain.setValueAtTime(0.0001, t);
-          gain.gain.exponentialRampToValueAtTime(0.12, t + 0.025);
-          gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.38);
-          osc.connect(gain); gain.connect(ctx.destination); osc.start(t); osc.stop(t + 0.4);
-
-          const length = Math.floor(ctx.sampleRate * 0.42);
-          const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
-          const data = buffer.getChannelData(0);
-          for (let i = 0; i < length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / length);
-          const noise = ctx.createBufferSource(), filter = ctx.createBiquadFilter(), popGain = ctx.createGain();
-          noise.buffer = buffer; filter.type = 'highpass'; filter.frequency.value = 900;
-          popGain.gain.setValueAtTime(0.0001, t + 0.22);
-          popGain.gain.exponentialRampToValueAtTime(0.16, t + 0.24);
-          popGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.62);
-          noise.connect(filter); filter.connect(popGain); popGain.connect(ctx.destination);
-          noise.start(t + 0.22); noise.stop(t + 0.64);
-        }, delayMs);
-      } catch (e) { /* visual fireworks still work if audio is unavailable */ }
-    }
-
     function triggerCelebrationCrackers() {
-      playFireworkBurst(0);
-      playFireworkBurst(550);
-      playFireworkBurst(1150);
       fireworkFramesLeft = 480;
       wire.classList.add('celebrate');
       launchFirework(bgCanvas.width * 0.20, bgCanvas.height * 0.22);
@@ -753,19 +747,48 @@
       showStage('stage5a');
     });
 
-    document.getElementById('openEnvelopeBtn').addEventListener('click', () => showStage('stage5b'));
-    const giftMusic = new Audio('love-song-clip.mp3');
+    let giftFrame = null;
+    const giftMusic = new Audio('love-song.mp3');
     giftMusic.preload = 'auto';
     giftMusic.loop = false;
-    let giftFrame = null;
+    const lyricOverlay = document.createElement('div');
+    lyricOverlay.id = 'mainLyrics';
+    lyricOverlay.setAttribute('aria-live','polite');
+    lyricOverlay.innerHTML = '<span></span>';
+    document.body.appendChild(lyricOverlay);
+
+    const lyricLines = [
+      {at: 5, text: 'Wise men say'},
+      {at: 10, text: 'Only fools rush in'},
+      {at: 16, text: 'But I can’t help falling in love with you'},
+      {at: 25, text: 'Shall I stay?'},
+      {at: 29, text: 'Would it be a sin'},
+      {at: 34, text: 'If I can’t help falling in love with you?'},
+      {at: 96, text: 'Take my hand'},
+      {at: 102, text: 'Take my whole life, too'},
+      {at: 108, text: 'For I can’t help falling in love with you'},
+      {at: 120, text: 'For I can’t help falling in love with you'}
+    ];
+    let activeLyric = -1;
     giftMusic.addEventListener('timeupdate', () => {
-      if (giftFrame?.contentWindow) {
-        giftFrame.contentWindow.postMessage({type:'gift-audio-time', time:giftMusic.currentTime}, location.origin);
+      const now = giftMusic.currentTime;
+      let next = -1;
+      for (let i=0; i<lyricLines.length; i++) if (now >= lyricLines[i].at) next=i;
+      if (next !== activeLyric) {
+        activeLyric = next;
+        lyricOverlay.querySelector('span').textContent = next >= 0 ? lyricLines[next].text : '';
+        lyricOverlay.classList.toggle('visible', next >= 0);
       }
     });
-    document.getElementById('openGiftBtn').addEventListener('click', () => {
+    giftMusic.addEventListener('ended', () => lyricOverlay.classList.remove('visible'));
+
+    document.getElementById('openEnvelopeBtn').addEventListener('click', () => {
+      showStage('stage5b');
       giftMusic.currentTime = 0;
       giftMusic.play().catch(() => {});
+    });
+
+    document.getElementById('openGiftBtn').addEventListener('click', () => {
       giftFrame = document.createElement('iframe');
       giftFrame.id = 'gift'; giftFrame.title = 'Your gift';
       giftFrame.src = 'gift.html';

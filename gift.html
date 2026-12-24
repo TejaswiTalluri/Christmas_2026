@@ -6,38 +6,6 @@
 <style>html,body{margin:0;height:100%;background:#000;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}canvas{display:block;margin:auto;height:100%;width:100%;object-fit:contain;cursor:pointer}</style>
 </head><body>
 <canvas id="c" width="900" height="1300" aria-label="I love u words forming Karan Jii, then a bouquet with a flying bee. Tap to replay."></canvas>
-<div id="lyricStage" aria-live="polite"></div>
-<style>
-#lyricStage{position:fixed;z-index:4;left:50%;bottom:clamp(22px,7vh,76px);transform:translateX(-50%);
- width:min(90vw,650px);min-height:74px;display:flex;align-items:center;justify-content:center;
- padding:12px 18px;color:#fff0d2;text-align:center;font:clamp(17px,3.3vw,27px)/1.45 Georgia,serif;
- text-shadow:0 2px 12px #000,0 0 18px rgba(255,190,120,.65);
- background:linear-gradient(90deg,rgba(18,8,14,0),rgba(18,8,14,.56),rgba(18,8,14,0));
- opacity:0;transition:opacity .7s ease;pointer-events:none}
-#lyricStage.show{opacity:1}
-</style>
-<script>
-const lyricStage=document.getElementById('lyricStage');
-const lyricLines=[
-  {at:3.0, text:'Take my hand'},
-  {at:9.3, text:'Take my whole life, too'},
-  {at:16.5, text:'For I can’t help falling in love with you'},
-  {at:30.9, text:'For I can’t help falling in love with you'}
-];
-let lyricIndex=-1;
-window.addEventListener('message',event=>{
-  if(event.origin!==location.origin || event.data?.type!=='gift-audio-time') return;
-  const t=event.data.time;
-  let next=-1;
-  for(let i=0;i<lyricLines.length;i++) if(t>=lyricLines[i].at) next=i;
-  if(next!==lyricIndex){
-    lyricIndex=next;
-    if(next>=0){lyricStage.textContent=lyricLines[next].text;lyricStage.classList.add('show');}
-    else lyricStage.classList.remove('show');
-  }
-  if(t>42) lyricStage.classList.remove('show');
-});
-</script>
 <script>
 const WORDS=["আমি তোমাকে ভালোবাসি","ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ","ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു","હું તને પ્રેમ કરું છું","ฉันรักคุณ","אני אוהב אותך","Ik hou van jou","Kocham cię","Jag älskar dig","Aku cinta kamu","Nakupenda","I love you","i love u","Te amo","Je t’aime","Ich liebe dich","Ti amo","Eu te amo","तुमसे प्यार है","నిన్ను ప్రేమిస్తున్నాను","உன்னை காதலிக்கிறேன்","愛してる","사랑해","我爱你","أحبك","Я тебя люблю","Seni seviyorum","Σ’ αγαπώ"];
 const cv=document.getElementById('c'), g=cv.getContext('2d');
